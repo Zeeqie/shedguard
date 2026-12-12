@@ -33,3 +33,14 @@ Blameless notes on things that went wrong during the build. Times are local (UTC
 | Fix | `imagePullPolicy: IfNotPresent` with the pinned tag. The in-cluster image digest is recorded in `spike/fingerprint.txt` (it matches the host's) |
 | Lesson | Check that an image import worked (`docker exec k3d-<node> crictl images`) before a long run, and make the runner fail fast when a Job's pod isn't Running within about 30 s, instead of waiting out the full timeout |
 | Evidence | `spike/raw/q2_cluster_attempt1.log`, `spike/raw/q2_cluster_attempt1/` |
+
+## INC-4 — Shedding right after startup (2026-12-12, Day 1 smoke test)
+
+| | |
+|---|---|
+| Timeline | About 13:25. Smoke test of the new image with `docker run --cpus 0.25 -e CPU_REQUEST_MILLICORES=250`, with each route curled once as soon as `/livez` answered. `/analytics` (BULK) returned 503, and `shedguard_cpu_utilization` read above the BULK edge (0.70) in a single `/metrics` scrape (value not saved; smoke test, no numbers recorded). In a second container, curled after it had been idle, all four routes returned 200 and nothing was shed |
+| Root cause | **SUSPECTED, not yet confirmed on k3d.** CPU spent on start-up (interpreter, imports, uvicorn/app startup) fell inside the sampler's 1 s window. At a 0.25-core limit, a few hundred ms of start-up CPU is enough to pass 0.70. The sampler began measuring at construction, before startup had finished |
+| Impact | Smoke test only. In the experiments, a replica the HPA has just added could shed BULK (or more) for about its first second while it is already receiving traffic, during the scale-out period E1 and E3 measure. Run starts aren't affected, because the reset waits until the pod is idle |
+| Fix | (1) The sampler's first window starts only when FastAPI lifespan startup has finished (`CpuSampler.begin()` in `start()`, which drops every earlier sample). Until one full clean window exists, u = 0 (fail open), and `/readyz` returns 503 so Kubernetes doesn't route traffic to the pod. (2) Fail-open is now visible: `shedguard_cpu_sampler_stale` = 1 when no `cpu.stat` read has succeeded for 3 s. Fake-clock tests in `tests/test_warmup.py` |
+| To check | Checkpoint 2, on k3d: start a pod and confirm that `/readyz` goes 503 → 200, that no shed happens before Ready, and how much later Ready arrives. This is identical in OFF and ON (readiness doesn't depend on `SHEDDING_ENABLED`), so E3 compares like with like, but it adds to the measured scale-out time |
+| Lesson | A signal used for decisions must not include the process's own start-up. "Ready" should mean the shedder can see its CPU signal, not only that the port is open |

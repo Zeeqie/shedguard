@@ -1,0 +1,15 @@
+20:41:21 k6   0.0 port-forward   0.0
+20:41:23 k6   1.1 port-forward   0.2
+20:41:25 k6   1.5 port-forward   0.4
+20:41:27 k6   1.0 port-forward   0.2
+20:41:29 k6   1.2 port-forward   0.4
+20:41:31 k6   1.2 port-forward   0.3
+20:41:33 k6   1.1 port-forward   0.5
+20:41:35 k6   1.4 port-forward   0.4
+20:41:37 k6   0.9 port-forward   0.5
+20:41:39 k6   1.5 port-forward   0.3
+20:41:41 k6   1.2 port-forward   0.3
+20:41:43 k6   2.9 port-forward   0.4
+20:41:45 k6   1.0 port-forward   0.3
+20:41:47 k6   1.2 port-forward   0.3
+20:41:49 k6   1.4 port-forward   0.5

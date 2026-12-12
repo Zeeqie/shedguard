@@ -1,0 +1,24 @@
+date_utc: 2026-12-12T04:20:53Z
+git_sha: d81c84c8c01298cad4ceb4c27168b55a2f46ea7c (+ uncommitted spike/ files)
+mac_model: MacBookAir10,1
+cpu: Apple M1, 8 cores (perf 4 + eff 4)
+host_ram_bytes: 8589934592  # 8 GB host
+macos: 26.5 (25F71)
+docker_desktop_limits: cpus=8 mem_bytes=6210043904  # set: 6 GB RAM, 1 GB swap, 8 CPUs
+docker: client 29.7.2 / server 29.7.2
+k3d: k3d version v5.9.0 k3s version v1.35.5-k3s1 (default) 
+k8s_node: v1.35.5+k3s1 containerd://2.2.3-k3s1 kernel 7.0.12-linuxkit
+kubectl: v1.36.1
+helm: v4.3.3+gcd79a89
+k6_host: k6 v2.3.0 (commit/devel, go1.27.1, darwin/arm64)
+python_host: Python 3.15.2
+image_app: shedguard-spike:0.1 local build, ID sha256:f6a74456a688df0b2b7b8e988342d9fc289534e341a671a88c425dc135d3afb8 (no registry digest)
+image_app_base: python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 (from buildx history s1ilcs5lkb5sgp09vjojxc7m8, whose output ID must equal sha256:f6a74456a688df0b2b7b8e988342d9fc289534e341a671a88c425dc135d3afb8: 1 match)
+image_k6: grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8
+image_k6_in_cluster: docker.io/grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8
+image_k3s: docker.io/rancher/k3s:v1.35.5-k3s1 rancher/k3s@sha256:2074403abe1bded11ef3dde09d457e13be8e0b64c218b1c4f8269b4565cfbc65
+host_memory_now:
+vm.swapusage: total = 5120.00M  used = 4474.19M  free = 645.81M  (encrypted)
+The system has 8589934592 (524288 pages with a page size of 16384).
+System-wide memory free percentage: 31%
+spike_box: 1 h restarted 2026-12-12T03:51+08, measurements stopped 04:44+08; this file regenerated after the spike (fields other than date/memory/images unchanged, diff checked)

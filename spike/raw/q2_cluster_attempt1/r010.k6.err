@@ -1,0 +1,1 @@
+Error from server (BadRequest): container "k6" in pod "k6-r10-2r99l" is waiting to start: ErrImageNeverPull

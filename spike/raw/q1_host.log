@@ -1,0 +1,32 @@
+scripts/sweep.sh: line 33: 99932 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 5 done
+scripts/sweep.sh: line 33:   200 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 10 done
+scripts/sweep.sh: line 33:   377 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 15 done
+scripts/sweep.sh: line 33:   529 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 20 done
+scripts/sweep.sh: line 33:   679 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 25 done
+scripts/sweep.sh: line 33:   900 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 30 done
+scripts/sweep.sh: line 33:  1189 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 40 done
+scripts/sweep.sh: line 33:  1538 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 60 done

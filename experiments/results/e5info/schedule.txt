@@ -1,0 +1,6 @@
+# E5-info (PLAN.md): 1x load, shedding ON, reported only. Line n = run n.
+on
+on
+on
+on
+on

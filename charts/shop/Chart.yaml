@@ -1,0 +1,7 @@
+apiVersion: v2
+name: shop
+description: Shop API with prioritized load shedding (ShedGuard), HPA and ServiceMonitor.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.30.0-0"

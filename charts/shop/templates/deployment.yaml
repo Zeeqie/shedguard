@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "shop.name" . }}
+  labels: {{- include "shop.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.hpa.enabled }}
+  replicas: 1
+  {{- end }}
+  {{- /* With the HPA on, replicas is left out so a helm upgrade never fights the HPA. */}}
+  selector:
+    matchLabels: {{- include "shop.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "shop.selectorLabels" . | nindent 8 }}
+      annotations:
+        # A condition change (values) rolls the pod, so every run starts from a fresh process.
+        checksum/condition: {{ printf "%v|%v|%v|%v" .Values.shedding.enabled .Values.shedding.bandOffset .Values.allowPriorityHeader .Values.workMs | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - {name: http, containerPort: 8000, protocol: TCP}
+          env:
+            # The shedder divides CPU by the pod's own request, read from the pod spec
+            # (downward API) so it can never disagree with what the HPA uses.
+            - name: CPU_REQUEST_MILLICORES
+              valueFrom:
+                resourceFieldRef:
+                  containerName: app
+                  resource: requests.cpu
+                  divisor: 1m
+            - name: SHEDDING_ENABLED
+              value: {{ ternary "1" "0" .Values.shedding.enabled | quote }}
+            - name: SHED_BAND_OFFSET
+              value: {{ .Values.shedding.bandOffset | quote }}
+            - name: ALLOW_PRIORITY_HEADER
+              value: {{ ternary "1" "0" .Values.allowPriorityHeader | quote }}
+            - name: WORK_MS
+              value: {{ .Values.workMs | quote }}
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          readinessProbe:
+            httpGet: {path: {{ .Values.probes.readiness.path }}, port: http}
+            periodSeconds: {{ .Values.probes.readiness.periodSeconds }}
+            timeoutSeconds: {{ .Values.probes.readiness.timeoutSeconds }}
+            failureThreshold: {{ .Values.probes.readiness.failureThreshold }}
+          livenessProbe:
+            httpGet: {path: {{ .Values.probes.liveness.path }}, port: http}
+            periodSeconds: {{ .Values.probes.liveness.periodSeconds }}
+            timeoutSeconds: {{ .Values.probes.liveness.timeoutSeconds }}
+            failureThreshold: {{ .Values.probes.liveness.failureThreshold }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}

@@ -1,0 +1,48 @@
+# Names are fixed to "shop": PromQL in experiments/PLAN.md uses deployment="shop".
+image:
+  repository: shedguard
+  tag: dev
+  pullPolicy: IfNotPresent   # imported into k3d by scripts/cluster-up.sh; never pulled
+
+# PLAN.md fixed setup (D2): request = limit, so u = CPU / request has a hard ceiling of 1.0.
+resources:
+  requests: {cpu: 250m, memory: 128Mi}
+  limits: {cpu: 250m, memory: 128Mi}
+
+shedding:
+  enabled: true        # SHEDDING_ENABLED; false = OFF condition
+  bandOffset: "0"      # SHED_BAND_OFFSET; "-0.20" = ON-LOW (E4). String: passed through unchanged
+allowPriorityHeader: false
+workMs: "10"
+
+# PLAN.md "Probes (identical in every condition)".
+probes:
+  readiness: {path: /readyz, periodSeconds: 5, timeoutSeconds: 1, failureThreshold: 3}
+  liveness: {path: /livez, periodSeconds: 10, timeoutSeconds: 10, failureThreshold: 6}
+
+service:
+  port: 80
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70   # D3: 175m of the 250m request
+  # The Kubernetes defaults, written out so the experiment doesn't depend on them silently.
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      selectPolicy: Max
+      policies:
+        - {type: Percent, value: 100, periodSeconds: 15}
+        - {type: Pods, value: 4, periodSeconds: 15}
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      selectPolicy: Max
+      policies:
+        - {type: Percent, value: 100, periodSeconds: 15}
+
+serviceMonitor:
+  enabled: true        # needs the monitoring.coreos.com CRDs (kube-prometheus-stack)
+  interval: 5s
+  scrapeTimeout: 4s

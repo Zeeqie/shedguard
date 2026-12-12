@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "shop.name" . }}
+  labels: {{- include "shop.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector: {{- include "shop.selectorLabels" . | nindent 4 }}
+  ports:
+    - {name: http, port: {{ .Values.service.port }}, targetPort: http, protocol: TCP}

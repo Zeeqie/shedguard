@@ -1,0 +1,100 @@
+{"nr_periods": 6713, "nr_throttled": 976, "req": {"error": 0.0, "ok": 7230.0, "shed": 0.0}, "t": 1797058522.9693687, "t_req": 1797058523.0335722, "throttled_usec": 31355622, "usage_usec": 89659262}
+{"nr_periods": 6723, "nr_throttled": 976, "t": 1797058524.0234056, "throttled_usec": 31355622, "usage_usec": 89669439}
+{"nr_periods": 6729, "nr_throttled": 976, "t": 1797058524.970563, "throttled_usec": 31355622, "usage_usec": 89673282}
+{"nr_periods": 6739, "nr_throttled": 979, "t": 1797058526.0059717, "throttled_usec": 31410802, "usage_usec": 89844774}
+{"nr_periods": 6748, "nr_throttled": 981, "t": 1797058526.981744, "throttled_usec": 31442299, "usage_usec": 90026187}
+{"nr_periods": 6759, "nr_throttled": 983, "req": {"error": 0.0, "ok": 7276.0, "shed": 0.0}, "t": 1797058528.0087142, "t_req": 1797058528.1003368, "throttled_usec": 31488056, "usage_usec": 90215613}
+{"nr_periods": 6769, "nr_throttled": 984, "t": 1797058528.9954429, "throttled_usec": 31509328, "usage_usec": 90388955}
+{"nr_periods": 6779, "nr_throttled": 988, "t": 1797058530.0888004, "throttled_usec": 31677204, "usage_usec": 90588086}
+{"nr_periods": 6789, "nr_throttled": 989, "t": 1797058530.996764, "throttled_usec": 31728909, "usage_usec": 90756512}
+{"nr_periods": 6798, "nr_throttled": 991, "t": 1797058531.9780595, "throttled_usec": 31757889, "usage_usec": 90919358}
+{"nr_periods": 6808, "nr_throttled": 991, "req": {"error": 0.0, "ok": 7350.0, "shed": 0.0}, "t": 1797058532.9908452, "t_req": 1797058533.062185, "throttled_usec": 31757889, "usage_usec": 91102575}
+{"nr_periods": 6818, "nr_throttled": 994, "t": 1797058533.9868097, "throttled_usec": 31819799, "usage_usec": 91268185}
+{"nr_periods": 6828, "nr_throttled": 995, "t": 1797058534.988512, "throttled_usec": 31833711, "usage_usec": 91452050}
+{"nr_periods": 6839, "nr_throttled": 997, "t": 1797058536.0074909, "throttled_usec": 31867744, "usage_usec": 91636119}
+{"nr_periods": 6849, "nr_throttled": 998, "t": 1797058537.0472474, "throttled_usec": 31902899, "usage_usec": 91821893}
+{"nr_periods": 6859, "nr_throttled": 1001, "req": {"error": 0.0, "ok": 7426.0, "shed": 0.0}, "t": 1797058538.016222, "t_req": 1797058538.111949, "throttled_usec": 32012395, "usage_usec": 91989984}
+{"nr_periods": 6869, "nr_throttled": 1004, "t": 1797058538.9955795, "throttled_usec": 32133112, "usage_usec": 92181756}
+{"nr_periods": 6879, "nr_throttled": 1006, "t": 1797058540.0119631, "throttled_usec": 32176756, "usage_usec": 92365853}
+{"nr_periods": 6888, "nr_throttled": 1006, "t": 1797058540.9816005, "throttled_usec": 32176756, "usage_usec": 92552959}
+{"nr_periods": 6899, "nr_throttled": 1009, "t": 1797058542.0146837, "throttled_usec": 32230035, "usage_usec": 92719100}
+{"nr_periods": 6909, "nr_throttled": 1011, "req": {"error": 0.0, "ok": 7501.0, "shed": 0.0}, "t": 1797058543.0046144, "t_req": 1797058543.065269, "throttled_usec": 32261585, "usage_usec": 92908850}
+{"nr_periods": 6919, "nr_throttled": 1013, "t": 1797058544.0050213, "throttled_usec": 32297231, "usage_usec": 93084221}
+{"nr_periods": 6929, "nr_throttled": 1013, "t": 1797058544.9977164, "throttled_usec": 32297231, "usage_usec": 93255167}
+{"nr_periods": 6939, "nr_throttled": 1016, "t": 1797058546.00668, "throttled_usec": 32361872, "usage_usec": 93420071}
+{"nr_periods": 6949, "nr_throttled": 1018, "t": 1797058546.9961932, "throttled_usec": 32378061, "usage_usec": 93601293}
+{"nr_periods": 6959, "nr_throttled": 1020, "req": {"error": 0.0, "ok": 7576.0, "shed": 0.0}, "t": 1797058548.0225644, "t_req": 1797058548.087647, "throttled_usec": 32412775, "usage_usec": 93789413}
+{"nr_periods": 6968, "nr_throttled": 1020, "t": 1797058548.9926095, "throttled_usec": 32412775, "usage_usec": 93957950}
+{"nr_periods": 6979, "nr_throttled": 1023, "t": 1797058550.0103688, "throttled_usec": 32483679, "usage_usec": 94126486}
+{"nr_periods": 6988, "nr_throttled": 1025, "t": 1797058550.9832318, "throttled_usec": 32518073, "usage_usec": 94319174}
+{"nr_periods": 6999, "nr_throttled": 1027, "t": 1797058552.0054607, "throttled_usec": 32544200, "usage_usec": 94498671}
+{"nr_periods": 7009, "nr_throttled": 1027, "req": {"error": 0.0, "ok": 7650.0, "shed": 0.0}, "t": 1797058553.013702, "t_req": 1797058553.069144, "throttled_usec": 32544200, "usage_usec": 94676416}
+{"nr_periods": 7019, "nr_throttled": 1030, "t": 1797058554.0114512, "throttled_usec": 32593867, "usage_usec": 94839784}
+{"nr_periods": 7029, "nr_throttled": 1032, "t": 1797058554.998974, "throttled_usec": 32627732, "usage_usec": 95023858}
+{"nr_periods": 7039, "nr_throttled": 1034, "t": 1797058556.0031958, "throttled_usec": 32662380, "usage_usec": 95212052}
+{"nr_periods": 7048, "nr_throttled": 1034, "t": 1797058556.988597, "throttled_usec": 32662380, "usage_usec": 95386885}
+{"nr_periods": 7058, "nr_throttled": 1037, "req": {"error": 0.0, "ok": 7726.0, "shed": 0.0}, "t": 1797058557.9937594, "t_req": 1797058558.063155, "throttled_usec": 32713913, "usage_usec": 95555976}
+{"nr_periods": 7068, "nr_throttled": 1040, "t": 1797058558.9758418, "throttled_usec": 32763370, "usage_usec": 95746444}
+{"nr_periods": 7079, "nr_throttled": 1042, "t": 1797058560.0099306, "throttled_usec": 32814630, "usage_usec": 95928231}
+{"nr_periods": 7088, "nr_throttled": 1044, "t": 1797058560.9926739, "throttled_usec": 32850529, "usage_usec": 96113111}
+{"nr_periods": 7099, "nr_throttled": 1047, "t": 1797058562.0185459, "throttled_usec": 32915330, "usage_usec": 96278521}
+{"nr_periods": 7108, "nr_throttled": 1049, "req": {"error": 0.0, "ok": 7801.0, "shed": 0.0}, "t": 1797058562.9851272, "t_req": 1797058563.047508, "throttled_usec": 32946046, "usage_usec": 96461995}
+{"nr_periods": 7119, "nr_throttled": 1050, "t": 1797058563.999511, "throttled_usec": 32975588, "usage_usec": 96634083}
+{"nr_periods": 7128, "nr_throttled": 1050, "t": 1797058564.9845088, "throttled_usec": 32975588, "usage_usec": 96806177}
+{"nr_periods": 7139, "nr_throttled": 1053, "t": 1797058566.017188, "throttled_usec": 33029976, "usage_usec": 96976703}
+{"nr_periods": 7148, "nr_throttled": 1055, "t": 1797058566.9893537, "throttled_usec": 33061102, "usage_usec": 97159564}
+{"nr_periods": 7159, "nr_throttled": 1057, "req": {"error": 0.0, "ok": 7876.0, "shed": 0.0}, "t": 1797058568.0070684, "t_req": 1797058568.067659, "throttled_usec": 33091708, "usage_usec": 97341536}
+{"nr_periods": 7168, "nr_throttled": 1057, "t": 1797058568.989683, "throttled_usec": 33091708, "usage_usec": 97512125}
+{"nr_periods": 7179, "nr_throttled": 1060, "t": 1797058570.008487, "throttled_usec": 33175834, "usage_usec": 97681442}
+{"nr_periods": 7188, "nr_throttled": 1061, "t": 1797058570.9852855, "throttled_usec": 33194279, "usage_usec": 97871985}
+{"nr_periods": 7199, "nr_throttled": 1063, "t": 1797058572.0010417, "throttled_usec": 33225454, "usage_usec": 98049611}
+{"nr_periods": 7209, "nr_throttled": 1064, "req": {"error": 0.0, "ok": 7950.0, "shed": 0.0}, "t": 1797058573.0026405, "t_req": 1797058573.05933, "throttled_usec": 33254805, "usage_usec": 98229752}
+{"nr_periods": 7218, "nr_throttled": 1067, "t": 1797058573.9916673, "throttled_usec": 33314488, "usage_usec": 98390892}
+{"nr_periods": 7229, "nr_throttled": 1069, "t": 1797058575.0020204, "throttled_usec": 33344810, "usage_usec": 98575729}
+{"nr_periods": 7239, "nr_throttled": 1071, "t": 1797058575.9958112, "throttled_usec": 33383663, "usage_usec": 98753949}
+{"nr_periods": 7249, "nr_throttled": 1071, "t": 1797058577.0027184, "throttled_usec": 33383663, "usage_usec": 98932187}
+{"nr_periods": 7259, "nr_throttled": 1074, "req": {"error": 0.0, "ok": 8026.0, "shed": 0.0}, "t": 1797058578.0137866, "t_req": 1797058578.097446, "throttled_usec": 33449055, "usage_usec": 99098563}
+{"nr_periods": 7269, "nr_throttled": 1077, "t": 1797058578.9987228, "throttled_usec": 33507038, "usage_usec": 99287653}
+{"nr_periods": 7279, "nr_throttled": 1079, "t": 1797058580.0033252, "throttled_usec": 33568105, "usage_usec": 99466305}
+{"nr_periods": 7289, "nr_throttled": 1079, "t": 1797058580.9940796, "throttled_usec": 33568105, "usage_usec": 99647973}
+{"nr_periods": 7299, "nr_throttled": 1082, "t": 1797058582.0012708, "throttled_usec": 33630597, "usage_usec": 99809536}
+{"nr_periods": 7309, "nr_throttled": 1084, "req": {"error": 0.0, "ok": 8101.0, "shed": 0.0}, "t": 1797058583.0012317, "t_req": 1797058583.0561101, "throttled_usec": 33660635, "usage_usec": 99998433}
+{"nr_periods": 7318, "nr_throttled": 1085, "t": 1797058583.9831195, "throttled_usec": 33689692, "usage_usec": 100164527}
+{"nr_periods": 7328, "nr_throttled": 1085, "t": 1797058584.984498, "throttled_usec": 33689692, "usage_usec": 100345835}
+{"nr_periods": 7338, "nr_throttled": 1088, "t": 1797058585.9888895, "throttled_usec": 33750433, "usage_usec": 100514243}
+{"nr_periods": 7348, "nr_throttled": 1090, "t": 1797058586.9859169, "throttled_usec": 33780379, "usage_usec": 100697011}
+{"nr_periods": 7358, "nr_throttled": 1091, "req": {"error": 0.0, "ok": 8175.0, "shed": 0.0}, "t": 1797058587.975729, "t_req": 1797058588.03487, "throttled_usec": 33810517, "usage_usec": 100866145}
+{"nr_periods": 7368, "nr_throttled": 1092, "t": 1797058588.9891222, "throttled_usec": 33815271, "usage_usec": 101050538}
+{"nr_periods": 7379, "nr_throttled": 1095, "t": 1797058590.0277302, "throttled_usec": 33868159, "usage_usec": 101227099}
+{"nr_periods": 7389, "nr_throttled": 1097, "t": 1797058590.9970477, "throttled_usec": 33899218, "usage_usec": 101407752}
+{"nr_periods": 7399, "nr_throttled": 1099, "t": 1797058592.0153182, "throttled_usec": 33932590, "usage_usec": 101583451}
+{"nr_periods": 7408, "nr_throttled": 1100, "req": {"error": 0.0, "ok": 8250.0, "shed": 0.0}, "t": 1797058592.9926143, "t_req": 1797058593.0583942, "throttled_usec": 33964947, "usage_usec": 101756117}
+{"nr_periods": 7419, "nr_throttled": 1103, "t": 1797058593.9977086, "throttled_usec": 34012693, "usage_usec": 101925161}
+{"nr_periods": 7429, "nr_throttled": 1104, "t": 1797058594.9962468, "throttled_usec": 34031989, "usage_usec": 102108440}
+{"nr_periods": 7438, "nr_throttled": 1104, "t": 1797058596.0163364, "throttled_usec": 34031989, "usage_usec": 102140563}
+{"nr_periods": 7445, "nr_throttled": 1104, "t": 1797058597.0170782, "throttled_usec": 34031989, "usage_usec": 102145370}
+{"nr_periods": 7453, "nr_throttled": 1104, "req": {"error": 0.0, "ok": 8281.0, "shed": 0.0}, "t": 1797058598.0319722, "t_req": 1797058598.0998569, "throttled_usec": 34031989, "usage_usec": 102151642}
+{"nr_periods": 7460, "nr_throttled": 1104, "t": 1797058599.024558, "throttled_usec": 34031989, "usage_usec": 102160785}
+{"nr_periods": 7470, "nr_throttled": 1104, "t": 1797058600.0236676, "throttled_usec": 34031989, "usage_usec": 102172514}
+{"nr_periods": 7477, "nr_throttled": 1104, "t": 1797058600.9784653, "throttled_usec": 34031989, "usage_usec": 102180739}
+{"nr_periods": 7485, "nr_throttled": 1104, "t": 1797058602.0187, "throttled_usec": 34031989, "usage_usec": 102186856}
+{"nr_periods": 7493, "nr_throttled": 1104, "req": {"error": 0.0, "ok": 8281.0, "shed": 0.0}, "t": 1797058603.0253549, "t_req": 1797058603.088913, "throttled_usec": 34031989, "usage_usec": 102195416}
+{"nr_periods": 7500, "nr_throttled": 1104, "t": 1797058604.0259006, "throttled_usec": 34031989, "usage_usec": 102204922}
+{"nr_periods": 7508, "nr_throttled": 1104, "t": 1797058605.0136614, "throttled_usec": 34031989, "usage_usec": 102211007}
+{"nr_periods": 7516, "nr_throttled": 1104, "t": 1797058606.025998, "throttled_usec": 34031989, "usage_usec": 102223281}
+{"nr_periods": 7523, "nr_throttled": 1104, "t": 1797058607.0196712, "throttled_usec": 34031989, "usage_usec": 102228937}
+{"nr_periods": 7530, "nr_throttled": 1104, "req": {"error": 0.0, "ok": 8281.0, "shed": 0.0}, "t": 1797058607.9926543, "t_req": 1797058608.066004, "throttled_usec": 34031989, "usage_usec": 102235949}
+{"nr_periods": 7535, "nr_throttled": 1104, "t": 1797058609.0362875, "throttled_usec": 34031989, "usage_usec": 102247202}
+{"nr_periods": 7545, "nr_throttled": 1104, "t": 1797058610.030352, "throttled_usec": 34031989, "usage_usec": 102259552}
+{"nr_periods": 7553, "nr_throttled": 1104, "t": 1797058611.0070279, "throttled_usec": 34031989, "usage_usec": 102269770}
+{"nr_periods": 7560, "nr_throttled": 1104, "t": 1797058612.021893, "throttled_usec": 34031989, "usage_usec": 102277197}
+{"nr_periods": 7568, "nr_throttled": 1104, "req": {"error": 0.0, "ok": 8281.0, "shed": 0.0}, "t": 1797058613.0155308, "t_req": 1797058613.0745978, "throttled_usec": 34031989, "usage_usec": 102283765}
+{"nr_periods": 7576, "nr_throttled": 1104, "t": 1797058614.0158672, "throttled_usec": 34031989, "usage_usec": 102289731}
+{"nr_periods": 7583, "nr_throttled": 1104, "t": 1797058615.0224133, "throttled_usec": 34031989, "usage_usec": 102295563}
+{"nr_periods": 7592, "nr_throttled": 1104, "t": 1797058616.0191069, "throttled_usec": 34031989, "usage_usec": 102309796}
+{"nr_periods": 7601, "nr_throttled": 1104, "t": 1797058617.0161672, "throttled_usec": 34031989, "usage_usec": 102318162}
+{"nr_periods": 7609, "nr_throttled": 1104, "req": {"error": 0.0, "ok": 8281.0, "shed": 0.0}, "t": 1797058617.9950178, "t_req": 1797058618.057795, "throttled_usec": 34031989, "usage_usec": 102325567}
+{"nr_periods": 7616, "nr_throttled": 1104, "t": 1797058619.020789, "throttled_usec": 34031989, "usage_usec": 102331742}
+{"nr_periods": 7625, "nr_throttled": 1104, "t": 1797058620.0227623, "throttled_usec": 34031989, "usage_usec": 102343430}
+{"nr_periods": 7634, "nr_throttled": 1104, "t": 1797058621.0329454, "throttled_usec": 34031989, "usage_usec": 102353813}
+{"nr_periods": 7642, "nr_throttled": 1104, "t": 1797058622.016313, "throttled_usec": 34031989, "usage_usec": 102359312}

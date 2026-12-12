@@ -1,0 +1,48 @@
+## 2026-12-12T07:06:21Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-capacity-6x-2vbnl" not found
+## 2026-12-12T07:06:36Z
+k6-capacity-6x-2vbnl   77m   119Mi   
+## 2026-12-12T07:06:51Z
+k6-capacity-6x-2vbnl   26m   125Mi   
+## 2026-12-12T07:07:07Z
+k6-capacity-6x-2vbnl   26m   134Mi   
+## 2026-12-12T07:07:22Z
+k6-capacity-6x-2vbnl   26m   141Mi   
+## 2026-12-12T07:07:37Z
+k6-capacity-6x-2vbnl   26m   141Mi   
+## 2026-12-12T07:07:52Z
+k6-capacity-6x-2vbnl   118m   173Mi   
+## 2026-12-12T07:08:07Z
+k6-capacity-6x-2vbnl   148m   197Mi   
+## 2026-12-12T07:08:22Z
+k6-capacity-6x-2vbnl   154m   198Mi   
+## 2026-12-12T07:08:37Z
+k6-capacity-6x-2vbnl   158m   198Mi   
+## 2026-12-12T07:08:52Z
+k6-capacity-6x-2vbnl   165m   216Mi   
+## 2026-12-12T07:09:08Z
+k6-capacity-6x-2vbnl   158m   218Mi   
+## 2026-12-12T07:09:23Z
+k6-capacity-6x-2vbnl   168m   218Mi   
+## 2026-12-12T07:09:38Z
+k6-capacity-6x-2vbnl   152m   218Mi   
+## 2026-12-12T07:09:53Z
+k6-capacity-6x-2vbnl   163m   221Mi   
+## 2026-12-12T07:10:08Z
+k6-capacity-6x-2vbnl   170m   221Mi   
+## 2026-12-12T07:10:23Z
+k6-capacity-6x-2vbnl   170m   221Mi   
+## 2026-12-12T07:10:38Z
+k6-capacity-6x-2vbnl   170m   221Mi   
+## 2026-12-12T07:10:53Z
+k6-capacity-6x-2vbnl   156m   221Mi   
+## 2026-12-12T07:11:08Z
+k6-capacity-6x-2vbnl   159m   221Mi   
+## 2026-12-12T07:11:24Z
+k6-capacity-6x-2vbnl   171m   221Mi   
+## 2026-12-12T07:11:39Z
+k6-capacity-6x-2vbnl   167m   220Mi   
+## 2026-12-12T07:11:54Z
+k6-capacity-6x-2vbnl   167m   220Mi   
+## 2026-12-12T07:12:09Z
+k6-capacity-6x-2vbnl   167m   221Mi   

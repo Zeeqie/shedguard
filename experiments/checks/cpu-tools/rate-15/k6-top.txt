@@ -1,0 +1,18 @@
+## 2026-12-12T06:59:16Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-cputools-15-vrdlh" not found
+## 2026-12-12T06:59:31Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-cputools-15-vrdlh" not found
+## 2026-12-12T06:59:46Z
+k6-cputools-15-vrdlh   38m   30Mi   
+## 2026-12-12T07:00:01Z
+k6-cputools-15-vrdlh   25m   34Mi   
+## 2026-12-12T07:00:16Z
+k6-cputools-15-vrdlh   26m   35Mi   
+## 2026-12-12T07:00:31Z
+k6-cputools-15-vrdlh   26m   36Mi   
+## 2026-12-12T07:00:47Z
+k6-cputools-15-vrdlh   26m   37Mi   
+## 2026-12-12T07:01:02Z
+k6-cputools-15-vrdlh   26m   38Mi   
+## 2026-12-12T07:01:17Z
+k6-cputools-15-vrdlh   25m   39Mi   

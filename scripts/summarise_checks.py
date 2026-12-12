@@ -232,12 +232,15 @@ def section_e1_estimate(shed: dict, onex: dict) -> list[str]:
     f = (critical_edge_m - idle - others * c_shed - checkout * c_shed) / (checkout * (c_served - c_shed))
     f = max(0.0, min(1.0, f))
     t_max = 0.01 * 300 / (1 - f) if f < 1 else None
-    return ["## E1 risk estimate: the one-replica phase at 6× (static model, not a result)", "",
+    label = "static estimate (not an experiment result)"
+    return [f"## E1 risk: the one-replica phase at 6× — {label}", "",
+            f"**Every number in this section is a {label}.** It is arithmetic on the check results above, "
+            "not a measurement of E1, and it doesn't replace the pre-registered E1 runs.", "",
             "Inputs, all from the tables above: idle CPU = shed-cost idle median; shed cost = median at 90 req/s; "
             "served cost = (CPU at 15 req/s − idle) / achieved, median of 3 runs. One replica, 90 req/s, mix 20% "
             "/checkout. Ignores the 1 s window dynamics, CFS throttling and queueing, so it is a rough guide for the "
             "pre-registered E1 decision only.", "",
-            "| quantity | value |", "|---|---|",
+            f"| quantity | {label} |", "|---|---|",
             f"| idle CPU (m) | {idle:.1f} |",
             f"| shed cost (ms/request, 90 req/s) | {c_shed:.3f} |",
             f"| served cost (ms/request, 15 req/s, full mix) | {c_served:.2f} |",

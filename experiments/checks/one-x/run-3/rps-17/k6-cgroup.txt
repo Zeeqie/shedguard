@@ -1,0 +1,15 @@
+1797058626.271972138 usage_usec 203783 nr_periods 16 nr_throttled 3 throttled_usec 338689  memory_current 29691904 memory_peak 30441472
+1797058631.276579085 usage_usec 351256 nr_periods 66 nr_throttled 3 throttled_usec 338689  memory_current 33484800 memory_peak 33738752
+1797058636.280938004 usage_usec 485555 nr_periods 116 nr_throttled 3 throttled_usec 338689  memory_current 37007360 memory_peak 37011456
+1797058641.284776756 usage_usec 657200 nr_periods 166 nr_throttled 3 throttled_usec 338689  memory_current 38436864 memory_peak 39227392
+1797058646.291156467 usage_usec 773903 nr_periods 216 nr_throttled 3 throttled_usec 338689  memory_current 39612416 memory_peak 39878656
+1797058651.295279928 usage_usec 896097 nr_periods 266 nr_throttled 3 throttled_usec 338689  memory_current 41574400 memory_peak 41574400
+1797058656.298605222 usage_usec 1048496 nr_periods 316 nr_throttled 3 throttled_usec 338689  memory_current 44097536 memory_peak 44560384
+1797058661.291499001 usage_usec 1172115 nr_periods 366 nr_throttled 3 throttled_usec 338689  memory_current 44269568 memory_peak 44617728
+1797058666.296386004 usage_usec 1289470 nr_periods 417 nr_throttled 3 throttled_usec 338689  memory_current 44625920 memory_peak 44625920
+1797058671.302543214 usage_usec 1455994 nr_periods 467 nr_throttled 3 throttled_usec 338689  memory_current 44408832 memory_peak 44982272
+1797058676.307148800 usage_usec 1571309 nr_periods 517 nr_throttled 3 throttled_usec 338689  memory_current 44605440 memory_peak 45510656
+1797058681.312010886 usage_usec 1710383 nr_periods 567 nr_throttled 3 throttled_usec 338689  memory_current 44818432 memory_peak 45510656
+1797058686.316685805 usage_usec 1865828 nr_periods 617 nr_throttled 3 throttled_usec 338689  memory_current 45043712 memory_peak 45510656
+1797058691.318364001 usage_usec 2004303 nr_periods 667 nr_throttled 3 throttled_usec 338689  memory_current 44765184 memory_peak 45510656
+1797058696.323104920 usage_usec 2161989 nr_periods 711 nr_throttled 3 throttled_usec 338689  memory_current 290816 memory_peak 45510656

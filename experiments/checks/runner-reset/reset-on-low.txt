@@ -1,0 +1,41 @@
+condition: on-low
+values_file: charts/shop/values-on-low.yaml sha256:518ec79c913efc90238d1efbf2638f25fe08724752c1fb7b5f8aed032db9121f
+hpa: enabled
+t_start: 1797056587.557074958
+t_uninstalled: 1797056589.612553501
+t_installed: 1797056597.748387255
+pod: shop-58c49b99b-ghm82
+t_ready: 1797056598.863613130
+idle_sample: 1797056599.918649089 delta_usec 8222
+idle_sample: 1797056600.922936506 delta_usec 21300
+idle_sample: 1797056601.931808298 delta_usec 7022
+idle_sample: 1797056602.939758382 delta_usec 13652
+idle_sample: 1797056603.945926716 delta_usec 5992
+idle_sample: 1797056604.951995883 delta_usec 9672
+idle_sample: 1797056605.962701300 delta_usec 10448
+idle_sample: 1797056606.968917176 delta_usec 6723
+idle_sample: 1797056607.977676384 delta_usec 26670
+idle_sample: 1797056608.983996427 delta_usec 5231
+idle_sample: 1797056609.988778802 delta_usec 9260
+idle_sample: 1797056610.994648636 delta_usec 14419
+idle_sample: 1797056612.007132095 delta_usec 8718
+idle_sample: 1797056613.015181929 delta_usec 11072
+idle_sample: 1797056614.020284679 delta_usec 4119
+idle_sample: 1797056615.025706430 delta_usec 7014
+idle_sample: 1797056616.031198013 delta_usec 8240
+idle_sample: 1797056617.034630958 delta_usec 9964
+idle_sample: 1797056618.039318167 delta_usec 29368
+idle_sample: 1797056619.049761584 delta_usec 5590
+idle_sample: 1797056620.059812918 delta_usec 7689
+idle_sample: 1797056621.063246585 delta_usec 11106
+idle_sample: 1797056622.069703044 delta_usec 17126
+idle_sample: 1797056623.072491252 delta_usec 11582
+idle_sample: 1797056624.076669295 delta_usec 4962
+idle_sample: 1797056625.084909753 delta_usec 6960
+idle_sample: 1797056626.088439379 delta_usec 7747
+idle_sample: 1797056627.095307338 delta_usec 13321
+idle_sample: 1797056628.097451588 delta_usec 11734
+t_idle: 1797056628.176700046
+shed_total: 0
+t_done: 1797056628.423341922
+reset: OK

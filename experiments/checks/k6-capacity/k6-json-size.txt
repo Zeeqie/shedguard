@@ -1,0 +1,2 @@
+k6_json_gz_bytes: 4513289
+k6_json_uncompressed_bytes: 122012645

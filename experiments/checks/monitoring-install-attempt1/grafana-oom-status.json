@@ -1,0 +1,12 @@
+{
+  "restartCount": 3,
+  "lastState": {
+    "terminated": {
+      "containerID": "containerd://6e37e952c994cacb56602fe5c38358ec39568ffa36cb4436dc8bc549b228477f",
+      "exitCode": 137,
+      "finishedAt": "2026-12-12T05:51:09Z",
+      "reason": "OOMKilled",
+      "startedAt": "2026-12-12T05:51:06Z"
+    }
+  }
+}

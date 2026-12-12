@@ -1,0 +1,31 @@
+## settle after limits change (Grafana sidecars 96Mi/128Mi, kube-state-metrics limit 64Mi -> 128Mi)
+helm: kube-prometheus-stack-96.2.1 revision 3 deployed
+window: 2026-12-12T06:06:51Z -> 2026-12-12T06:08:52Z (120 s after all monitoring pods Ready)
+container restarts (sum, monitoring ns): before=0 after=0
+settled: yes
+
+## kubectl -n monitoring get pods
+NAME                                                  READY   STATUS    RESTARTS   AGE
+kps-grafana-585fb7bf9-vg2jp                           3/3     Running   0          2m37s
+kps-kube-prometheus-stack-operator-7846844bbd-sd2lf   1/1     Running   0          19m
+kps-kube-state-metrics-f5bc46b59-b7d6m                1/1     Running   0          2m37s
+prometheus-kps-kube-prometheus-stack-prometheus-0     2/2     Running   0          19m
+
+## container resources (live pod specs)
+kps-grafana-585fb7bf9-vg2jp grafana-sc-dashboard {"limits":{"memory":"128Mi"},"requests":{"cpu":"5m","memory":"96Mi"}}
+kps-grafana-585fb7bf9-vg2jp grafana-sc-datasources {"limits":{"memory":"128Mi"},"requests":{"cpu":"5m","memory":"96Mi"}}
+kps-grafana-585fb7bf9-vg2jp grafana {"limits":{"memory":"512Mi"},"requests":{"cpu":"50m","memory":"128Mi"}}
+kps-kube-prometheus-stack-operator-7846844bbd-sd2lf kube-prometheus-stack {"limits":{"memory":"128Mi"},"requests":{"cpu":"20m","memory":"64Mi"}}
+kps-kube-state-metrics-f5bc46b59-b7d6m kube-state-metrics {"limits":{"memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}}
+prometheus-kps-kube-prometheus-stack-prometheus-0 prometheus {"limits":{"memory":"768Mi"},"requests":{"cpu":"100m","memory":"384Mi"}}
+prometheus-kps-kube-prometheus-stack-prometheus-0 config-reloader {}
+
+## kubectl top pods -n monitoring --containers (informational)
+POD                                                   NAME                     CPU(cores)   MEMORY(bytes)   
+kps-grafana-585fb7bf9-vg2jp                           grafana                  45m          352Mi           
+kps-grafana-585fb7bf9-vg2jp                           grafana-sc-dashboard     3m           82Mi            
+kps-grafana-585fb7bf9-vg2jp                           grafana-sc-datasources   3m           81Mi            
+kps-kube-prometheus-stack-operator-7846844bbd-sd2lf   kube-prometheus-stack    22m          63Mi            
+kps-kube-state-metrics-f5bc46b59-b7d6m                kube-state-metrics       5m           26Mi            
+prometheus-kps-kube-prometheus-stack-prometheus-0     config-reloader          3m           36Mi            
+prometheus-kps-kube-prometheus-stack-prometheus-0     prometheus               54m          392Mi           

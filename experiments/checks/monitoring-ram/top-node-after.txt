@@ -1,0 +1,3 @@
+## after 2026-12-12T05:57:11Z
+NAME                     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-shedguard-server-0   339m         4%       2596Mi          43%         

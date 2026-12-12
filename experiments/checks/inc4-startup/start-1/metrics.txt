@@ -1,0 +1,151 @@
+# HELP shedguard_requests_total Requests by route, priority and outcome (ok, error, shed).
+# TYPE shedguard_requests_total counter
+shedguard_requests_total{outcome="ok",priority="critical",route="/checkout"} 0.0
+shedguard_requests_total{outcome="error",priority="critical",route="/checkout"} 0.0
+shedguard_requests_total{outcome="shed",priority="critical",route="/checkout"} 0.0
+shedguard_requests_total{outcome="ok",priority="degraded",route="/search"} 0.0
+shedguard_requests_total{outcome="error",priority="degraded",route="/search"} 0.0
+shedguard_requests_total{outcome="shed",priority="degraded",route="/search"} 0.0
+shedguard_requests_total{outcome="ok",priority="best_effort",route="/recommendations"} 0.0
+shedguard_requests_total{outcome="error",priority="best_effort",route="/recommendations"} 0.0
+shedguard_requests_total{outcome="shed",priority="best_effort",route="/recommendations"} 0.0
+shedguard_requests_total{outcome="ok",priority="bulk",route="/analytics"} 0.0
+shedguard_requests_total{outcome="error",priority="bulk",route="/analytics"} 0.0
+shedguard_requests_total{outcome="shed",priority="bulk",route="/analytics"} 0.0
+shedguard_requests_total{outcome="ok",priority="bulk",route="other"} 0.0
+shedguard_requests_total{outcome="error",priority="bulk",route="other"} 0.0
+shedguard_requests_total{outcome="shed",priority="bulk",route="other"} 0.0
+# HELP shedguard_requests_created Requests by route, priority and outcome (ok, error, shed).
+# TYPE shedguard_requests_created gauge
+shedguard_requests_created{outcome="ok",priority="critical",route="/checkout"} 1.7970550573904276e+09
+shedguard_requests_created{outcome="error",priority="critical",route="/checkout"} 1.7970550573904312e+09
+shedguard_requests_created{outcome="shed",priority="critical",route="/checkout"} 1.797055057390435e+09
+shedguard_requests_created{outcome="ok",priority="degraded",route="/search"} 1.7970550573904538e+09
+shedguard_requests_created{outcome="error",priority="degraded",route="/search"} 1.7970550573904572e+09
+shedguard_requests_created{outcome="shed",priority="degraded",route="/search"} 1.7970550573904603e+09
+shedguard_requests_created{outcome="ok",priority="best_effort",route="/recommendations"} 1.7970550573904786e+09
+shedguard_requests_created{outcome="error",priority="best_effort",route="/recommendations"} 1.797055057390482e+09
+shedguard_requests_created{outcome="shed",priority="best_effort",route="/recommendations"} 1.797055057390485e+09
+shedguard_requests_created{outcome="ok",priority="bulk",route="/analytics"} 1.797055057390589e+09
+shedguard_requests_created{outcome="error",priority="bulk",route="/analytics"} 1.797055057390592e+09
+shedguard_requests_created{outcome="shed",priority="bulk",route="/analytics"} 1.7970550573905954e+09
+shedguard_requests_created{outcome="ok",priority="bulk",route="other"} 1.7970550573906193e+09
+shedguard_requests_created{outcome="error",priority="bulk",route="other"} 1.7970550573906224e+09
+shedguard_requests_created{outcome="shed",priority="bulk",route="other"} 1.7970550573906257e+09
+# HELP shedguard_request_duration_seconds Time from the shedder seeing a request to the response being sent, shed included.
+# TYPE shedguard_request_duration_seconds histogram
+shedguard_request_duration_seconds_bucket{le="0.005",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.01",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.015",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.02",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.025",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.05",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.075",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.1",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.15",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.25",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.5",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="1.0",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="2.5",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="5.0",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="10.0",route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="+Inf",route="/checkout"} 0.0
+shedguard_request_duration_seconds_count{route="/checkout"} 0.0
+shedguard_request_duration_seconds_sum{route="/checkout"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.005",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.01",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.015",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.02",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.025",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.05",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.075",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.1",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.15",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.25",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.5",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="1.0",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="2.5",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="5.0",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="10.0",route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="+Inf",route="/search"} 0.0
+shedguard_request_duration_seconds_count{route="/search"} 0.0
+shedguard_request_duration_seconds_sum{route="/search"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.005",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.01",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.015",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.02",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.025",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.05",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.075",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.1",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.15",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.25",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.5",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="1.0",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="2.5",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="5.0",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="10.0",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="+Inf",route="/recommendations"} 0.0
+shedguard_request_duration_seconds_count{route="/recommendations"} 0.0
+shedguard_request_duration_seconds_sum{route="/recommendations"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.005",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.01",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.015",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.02",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.025",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.05",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.075",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.1",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.15",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.25",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.5",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="1.0",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="2.5",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="5.0",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="10.0",route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="+Inf",route="/analytics"} 0.0
+shedguard_request_duration_seconds_count{route="/analytics"} 0.0
+shedguard_request_duration_seconds_sum{route="/analytics"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.005",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.01",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.015",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.02",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.025",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.05",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.075",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.1",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.15",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.25",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="0.5",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="1.0",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="2.5",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="5.0",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="10.0",route="other"} 0.0
+shedguard_request_duration_seconds_bucket{le="+Inf",route="other"} 0.0
+shedguard_request_duration_seconds_count{route="other"} 0.0
+shedguard_request_duration_seconds_sum{route="other"} 0.0
+# HELP shedguard_request_duration_seconds_created Time from the shedder seeing a request to the response being sent, shed included.
+# TYPE shedguard_request_duration_seconds_created gauge
+shedguard_request_duration_seconds_created{route="/checkout"} 1.7970550573903964e+09
+shedguard_request_duration_seconds_created{route="/search"} 1.7970550573904393e+09
+shedguard_request_duration_seconds_created{route="/recommendations"} 1.7970550573904636e+09
+shedguard_request_duration_seconds_created{route="/analytics"} 1.7970550573904884e+09
+shedguard_request_duration_seconds_created{route="other"} 1.7970550573905988e+09
+# HELP shedguard_shed_total Requests rejected by the shedder, by priority.
+# TYPE shedguard_shed_total counter
+shedguard_shed_total{priority="bulk"} 0.0
+shedguard_shed_total{priority="best_effort"} 0.0
+shedguard_shed_total{priority="degraded"} 0.0
+shedguard_shed_total{priority="critical"} 0.0
+# HELP shedguard_shed_created Requests rejected by the shedder, by priority.
+# TYPE shedguard_shed_created gauge
+shedguard_shed_created{priority="bulk"} 1.797055057390376e+09
+shedguard_shed_created{priority="best_effort"} 1.7970550573903825e+09
+shedguard_shed_created{priority="degraded"} 1.7970550573903866e+09
+shedguard_shed_created{priority="critical"} 1.7970550573903897e+09
+# HELP shedguard_cpu_utilization Pod CPU used over the last ~1 s divided by the CPU request (1.0 = 100%).
+# TYPE shedguard_cpu_utilization gauge
+shedguard_cpu_utilization 0.05183882685427743
+# HELP shedguard_cpu_sampler_stale 1 when no cpu.stat read has succeeded for 3 s (u forced to 0: shedding off), else 0.
+# TYPE shedguard_cpu_sampler_stale gauge
+shedguard_cpu_sampler_stale 0.0

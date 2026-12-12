@@ -1,0 +1,6 @@
+## sample 3 2026-12-12T05:57:11Z
+NAME                                                  CPU(cores)   MEMORY(bytes)   
+kps-grafana-7789f5f9f-gx7mw                           31m          460Mi           
+kps-kube-prometheus-stack-operator-7846844bbd-sd2lf   16m          62Mi            
+kps-kube-state-metrics-76849b67b6-7k95l               4m           48Mi            
+prometheus-kps-kube-prometheus-stack-prometheus-0     51m          363Mi           

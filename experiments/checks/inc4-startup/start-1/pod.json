@@ -1,0 +1,246 @@
+{
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+        "annotations": {
+            "checksum/condition": "5041aeee2ce73da92a39ab260e232b03900f19f1eb2c529cfe608d4340e5da77"
+        },
+        "creationTimestamp": "2026-12-12T05:57:33Z",
+        "generateName": "shop-6778b885cd-",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/instance": "shop",
+            "app.kubernetes.io/name": "shop",
+            "pod-template-hash": "6778b885cd"
+        },
+        "name": "shop-6778b885cd-dt2js",
+        "namespace": "shop",
+        "ownerReferences": [
+            {
+                "apiVersion": "apps/v1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "ReplicaSet",
+                "name": "shop-6778b885cd",
+                "uid": "4f807fe1-a46c-460a-be0c-9caa5b7720c6"
+            }
+        ],
+        "resourceVersion": "1199",
+        "uid": "3514b74e-d0b9-4c4d-ac7b-db987fffa6cf"
+    },
+    "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+            {
+                "env": [
+                    {
+                        "name": "CPU_REQUEST_MILLICORES",
+                        "valueFrom": {
+                            "resourceFieldRef": {
+                                "containerName": "app",
+                                "divisor": "1m",
+                                "resource": "requests.cpu"
+                            }
+                        }
+                    },
+                    {
+                        "name": "SHEDDING_ENABLED",
+                        "value": "1"
+                    },
+                    {
+                        "name": "SHED_BAND_OFFSET",
+                        "value": "0"
+                    },
+                    {
+                        "name": "ALLOW_PRIORITY_HEADER",
+                        "value": "0"
+                    },
+                    {
+                        "name": "WORK_MS",
+                        "value": "10"
+                    }
+                ],
+                "image": "shedguard:dev",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                    "failureThreshold": 6,
+                    "httpGet": {
+                        "path": "/livez",
+                        "port": "http",
+                        "scheme": "HTTP"
+                    },
+                    "periodSeconds": 10,
+                    "successThreshold": 1,
+                    "timeoutSeconds": 10
+                },
+                "name": "app",
+                "ports": [
+                    {
+                        "containerPort": 8000,
+                        "name": "http",
+                        "protocol": "TCP"
+                    }
+                ],
+                "readinessProbe": {
+                    "failureThreshold": 3,
+                    "httpGet": {
+                        "path": "/readyz",
+                        "port": "http",
+                        "scheme": "HTTP"
+                    },
+                    "periodSeconds": 5,
+                    "successThreshold": 1,
+                    "timeoutSeconds": 1
+                },
+                "resources": {
+                    "limits": {
+                        "cpu": "250m",
+                        "memory": "128Mi"
+                    },
+                    "requests": {
+                        "cpu": "250m",
+                        "memory": "128Mi"
+                    }
+                },
+                "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                        "drop": [
+                            "ALL"
+                        ]
+                    },
+                    "readOnlyRootFilesystem": true
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+            }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "k3d-shedguard-server-0",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+                "type": "RuntimeDefault"
+            }
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            },
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            }
+        ]
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T05:57:34Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodReadyToStartContainers"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T05:57:33Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Initialized"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T05:57:40Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Ready"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T05:57:40Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "ContainersReady"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T05:57:33Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodScheduled"
+            }
+        ],
+        "containerStatuses": [
+            {
+                "allocatedResources": {
+                    "cpu": "250m",
+                    "memory": "128Mi"
+                },
+                "containerID": "containerd://ccc386457d433a99a76e7d45e59d359aa9e2fb152d48f50c395c4d2f1d35ced4",
+                "image": "docker.io/library/shedguard:dev",
+                "imageID": "sha256:1c18f8060f68768d99fc95cfbc715ac015c1056d9b2a60f6fd3b0d10a372db32",
+                "lastState": {},
+                "name": "app",
+                "ready": true,
+                "resources": {
+                    "limits": {
+                        "cpu": "250m",
+                        "memory": "128Mi"
+                    },
+                    "requests": {
+                        "cpu": "250m",
+                        "memory": "128Mi"
+                    }
+                },
+                "restartCount": 0,
+                "started": true,
+                "state": {
+                    "running": {
+                        "startedAt": "2026-12-12T05:57:34Z"
+                    }
+                },
+                "user": {
+                    "linux": {
+                        "gid": 10001,
+                        "supplementalGroups": [
+                            10001
+                        ],
+                        "uid": 10001
+                    }
+                }
+            }
+        ],
+        "hostIP": "172.18.0.3",
+        "hostIPs": [
+            {
+                "ip": "172.18.0.3"
+            }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.42.0.16",
+        "podIPs": [
+            {
+                "ip": "10.42.0.16"
+            }
+        ],
+        "qosClass": "Guaranteed",
+        "startTime": "2026-12-12T05:57:33Z"
+    }
+}

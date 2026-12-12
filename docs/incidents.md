@@ -28,7 +28,7 @@ Blameless notes on things that went wrong during the build. Times are local (UTC
 | | |
 |---|---|
 | Timeline | About 04:11–04:35. All 8 in-cluster k6 Jobs show `ErrImageNeverPull`; each level waits its full 180 s `kubectl wait` timeout. Noticed only when the sweep finished |
-| Root cause | `k3d image import grafana/k6:2.3.0` printed success, but the tag wasn't present in the node's containerd, and the Job used `imagePullPolicy: Never`. The import result was never checked |
+| Root cause | **Not fully confirmed.** `k3d image import grafana/k6:2.3.0` printed success, yet the kubelet reported the image "not present" and the Job used `imagePullPolicy: Never`. The node wasn't inspected at the time. Now `crictl images` shows `docker.io/grafana/k6:2.3.0`, but that may be the later `IfNotPresent` pull, so whether the import failed or registered under a different reference is unknown. Contributing cause: the import result was never checked |
 | Impact | About 24 minutes of the 1 h spike box lost. The in-cluster sweep was cut from 8 to 4 levels, and the monitoring RAM measurement was pushed to Day 1 |
 | Fix | `imagePullPolicy: IfNotPresent` with the pinned tag. The in-cluster image digest is recorded in `spike/fingerprint.txt` (it matches the host's) |
 | Lesson | Check that an image import worked (`docker exec k3d-<node> crictl images`) before a long run, and make the runner fail fast when a Job's pod isn't Running within about 30 s, instead of waiting out the full timeout |

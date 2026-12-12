@@ -35,6 +35,25 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 
 **kube-prometheus-stack with trimmed values over plain Prometheus + Grafana manifests, or the full stack**, because the Operator gives a real `ServiceMonitor` workflow (the brief's chart ships one) and keeps upgrades to `helm upgrade`. The full stack, with Alertmanager, node-exporter, about 100 default rules and about 30 dashboards, doesn't fit a 6 GB VM next to the experiments. We keep Operator, Prometheus, Grafana and kube-state-metrics (needed for E3 replica-ready timestamps). We disable Alertmanager, node-exporter, default rules and default dashboards, and set memory requests/limits on every component (`spike/monitoring/values-trimmed.yaml`). `serviceMonitorSelectorNilUsesHelmValues: false` lets our own ServiceMonitor be picked up without the release label. The SLO alert will be a Prometheus rule viewed in the Prometheus/Grafana UI (no Alertmanager routing). **Real RAM use: NOT YET MEASURED.** It didn't fit the Day-0 time box, so it moves to Day 1 before the chart is written, and it gets recorded here.
 
-## D7 — EKS (E7) go/no-go: PENDING
+## D7 — EKS (E7) go/no-go: CONDITIONAL GO
 
-The official docs don't state whether the Free plan allows EKS or whether credits pay for EKS cluster hours (`spike/aws-preflight.md`, with quotes and URLs). Known prices: EKS control plane $0.10/h, public IPv4 $0.005/h. EC2, EBS and CloudWatch regional prices weren't in the page text. **Decision deferred** until the account's `get-account-plan-state` and Price List output come back. Default if unclear: **NO-GO** (E7 is optional, and a surprise bill costs more than the extra data point is worth).
+**Conditional GO over NO-GO**, because the read-only pre-flight (`spike/aws-preflight.md`, Results 2026-12-12) shows:
+- the account is on the FREE plan, status ACTIVE, with $159.97 in credits until 2027-04-23;
+- EKS is listed among the services included in the Free Tier;
+- a $5/month gross-cost budget already exists;
+- the estimated cost of one 2 h session is $0.75 / RM3.13, excluding EBS (not yet priced), which is well under the RM10 cap.
+
+**Final GO is decided at the E7 pre-flight, and only if all of these hold:**
+
+| Condition | Why |
+|---|---|
+| A **$2 budget alert** scoped to the run, in place before `terraform apply` | catches a leak within the session, far below the RM10 cap |
+| An **auto-destroy timer** (≤ 2 h), started before `apply` and independent of the laptop session | a forgotten cluster is the main cost risk |
+| **No NAT gateway, no LoadBalancer Services** (public subnets for nodes; port-forward / in-cluster k6) | these are the lines that bill per hour regardless of load |
+| **Node type chosen** and recorded, with the reason | see below |
+| EBS gp3 priced, and the total re-checked against RM10 | the only unpriced line |
+| Destroy verified empty: EKS, EC2, EBS, ELB, NAT, ENIs, CloudWatch log groups | brief requirement |
+
+**Node type, open:** t3.medium (x86, $0.0528/h) or t4g.medium (Arm, $0.0424/h).
+- **t3 burst noise:** t3 runs at a 20% per-vCPU baseline and bursts on credits. In the default unlimited mode, bursting costs $0.05/vCPU-h (counted in the worst case). Either way, CPU behaviour depends on credit state, which adds noise to a CPU-threshold experiment, and this goes in the E7 results.
+- **Architecture:** the local app image is linux/arm64 (built on Apple M1, see the build provenance in `spike/fingerprint.txt`). t4g runs it unchanged. t3 needs an amd64 or multi-arch build.

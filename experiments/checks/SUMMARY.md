@@ -119,6 +119,7 @@ Inputs, all from the tables above: idle CPU = shed-cost idle median; shed cost =
 | measure | value |
 |---|---|
 | dropped_iterations (whole run) | 0 |
+| vus_max (allocated VUs, whole run) | 735 |
 | achieved req/s in measure (http_reqs{phase:measure} / 300) | 90.01 (target 90) |
 | k6 CPU in measure phase (m) | 160.8 of 500 |
 | k6 CFS throttled periods in measure phase | 3.4% |
@@ -128,6 +129,33 @@ Inputs, all from the tables above: idle CPU = shed-cost idle median; shed cost =
 | k6 container exit code / reason | 0 / Completed |
 | k6 JSON output gzip / uncompressed (bytes) | 4513289 / 122012645 |
 | app pod CPU while serving /livez at 90 req/s, 70–350 s (m) | 94.5, throttled 0.0% |
+
+## 6b. k6 capacity at 6×, A6 split scenarios (target `/livez`, no app result)
+
+`k6/mix.js` at the A6 commit (measure = 180 s + 120 s `window:steady` scenarios per route), LEVEL=6, full run shape (60 s warm-up + 300 s measure), all scenarios to `/livez`, JSON-lines output on, Job CPU 500m request = limit, memory limit 1536Mi for this check. k6 CPU/memory from its pod cgroup on the node every 5 s; measure phase = 60–360 s after the first sample.
+
+| measure | value |
+|---|---|
+| dropped_iterations (whole run) | 0 |
+| vus_max (allocated VUs, whole run) | 1354 |
+| achieved req/s in measure (http_reqs{phase:measure} / 300) | 90.02 (target 90) |
+| k6 CPU in measure phase (m) | 175.2 of 500 |
+| k6 CFS throttled periods in measure phase | 4.0% |
+| k6 memory.current, max of 5 s samples (MiB) | 415.6 |
+| k6 memory.peak, max (MiB) | 417.2 |
+| kubectl top k6 pod, max CPU / memory | 200m / 403Mi (24 samples) |
+| k6 container exit code / reason | 0 / Completed |
+| k6 JSON output gzip / uncompressed (bytes) | 4528626 / 124599923 |
+| app pod CPU while serving /livez at 90 req/s, 70–350 s (m) | 90.4, throttled 0.1% |
+
+Secondary window (`window:steady`, last 120 s) per route, from the same summary JSON:
+
+| route tag | http_reqs | req/s over 120 s |
+|---|---|---|
+| `http_reqs{route:analytics@/livez,window:steady}` | 1621 | 13.51 |
+| `http_reqs{route:checkout@/livez,window:steady}` | 2161 | 18.01 |
+| `http_reqs{route:recommendations@/livez,window:steady}` | 3241 | 27.01 |
+| `http_reqs{route:search@/livez,window:steady}` | 3781 | 31.51 |
 
 ## 7. Runner reset (`helm uninstall` + `install`, no load)
 
@@ -150,3 +178,4 @@ The OFF reset started with the shop already uninstalled (a script error in attem
 | one-x | 3774.00M | 4108.81M |
 | cpu-tools | 4092.81M | 3836.81M |
 | k6-capacity | 3820.31M | 3684.56M |
+| k6-capacity-a6 | 3926.25M | 3654.88M |

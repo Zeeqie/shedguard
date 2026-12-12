@@ -298,8 +298,10 @@ def section_cpu_tools(root: Path) -> list[str]:
     return lines
 
 
-def section_k6_capacity(root: Path) -> tuple[list[str], dict]:
-    d = root / "k6-capacity"
+def section_k6_capacity(root: Path, name: str = "k6-capacity",
+                        title: str = "## 6. k6 capacity at 6× (target `/livez`, no app result)",
+                        script: str = "`k6/mix.js`") -> tuple[list[str], dict]:
+    d = root / name
     m = k6_metrics(d / "k6-summary.json")
     dropped = k6_value(m, "dropped_iterations", "count")
     measured = k6_value(m, "http_reqs{phase:measure}", "count")
@@ -328,12 +330,14 @@ def section_k6_capacity(root: Path) -> tuple[list[str], dict]:
     app_m = None if len(inside) < 2 else cpu_m(inside[0], inside[-1])
     app_thr = None if len(inside) < 2 else throttled_pct(inside[0], inside[-1])
     top = re.findall(r"^\S+\s+(\d+)m\s+(\d+)Mi", (d / "k6-top.txt").read_text(), re.M)
-    lines = ["## 6. k6 capacity at 6× (target `/livez`, no app result)", "",
-             "`k6/mix.js` LEVEL=6, full run shape (60 s warm-up + 300 s measure), all scenarios to `/livez`, "
+    vus_max = k6_value(m, "vus_max", "max")
+    lines = [title, "",
+             f"{script} LEVEL=6, full run shape (60 s warm-up + 300 s measure), all scenarios to `/livez`, "
              "JSON-lines output on, Job CPU 500m request = limit, memory limit 1536Mi for this check. "
              "k6 CPU/memory from its pod cgroup on the node every 5 s; measure phase = 60–360 s after the first sample.", "",
              "| measure | value |", "|---|---|",
              f"| dropped_iterations (whole run) | {fmt(dropped, '.0f')} |",
+             f"| vus_max (allocated VUs, whole run) | {fmt(vus_max, '.0f')} |",
              f"| achieved req/s in measure (http_reqs{{phase:measure}} / 300) | {fmt(achieved, '.2f')} (target 90) |",
              f"| k6 CPU in measure phase (m) | {fmt(k6_cpu)} of 500 |",
              f"| k6 CFS throttled periods in measure phase | {fmt(k6_thr)}% |",
@@ -343,7 +347,7 @@ def section_k6_capacity(root: Path) -> tuple[list[str], dict]:
              f"| k6 container exit code / reason | {term.get('exitCode', 'n/a')} / {term.get('reason', 'n/a')} |",
              f"| k6 JSON output gzip / uncompressed (bytes) | {size.get('k6_json_gz_bytes', 'n/a')} / {size.get('k6_json_uncompressed_bytes', 'n/a')} |",
              f"| app pod CPU while serving /livez at 90 req/s, 70–350 s (m) | {fmt(app_m)}, throttled {fmt(app_thr)}% |", ""]
-    return lines, {"peak_mib": peak, "max_cur_mib": max_cur, "dropped": dropped, "achieved": achieved}
+    return lines, {"peak_mib": peak, "max_cur_mib": max_cur, "dropped": dropped, "achieved": achieved, "m": m}
 
 
 def main(root_dir: str) -> None:
@@ -360,9 +364,20 @@ def main(root_dir: str) -> None:
     doc += section_cpu_tools(root)
     kc, _ = section_k6_capacity(root)
     doc += kc
+    if (root / "k6-capacity-a6").exists():
+        ka, a6 = section_k6_capacity(
+            root, "k6-capacity-a6", "## 6b. k6 capacity at 6×, A6 split scenarios (target `/livez`, no app result)",
+            "`k6/mix.js` at the A6 commit (measure = 180 s + 120 s `window:steady` scenarios per route),")
+        doc += ka
+        doc += ["Secondary window (`window:steady`, last 120 s) per route, from the same summary JSON:", "",
+                "| route tag | http_reqs | req/s over 120 s |", "|---|---|---|"]
+        for key in sorted(k for k in a6["m"] if k.startswith("http_reqs{") and "window:steady" in k):
+            n = k6_value(a6["m"], key, "count")
+            doc.append(f"| `{key}` | {fmt(n, '.0f')} | {fmt(None if n is None else n / 120, '.2f')} |")
+        doc.append("")
     doc += section_reset(root)
     doc += ["## Host swap (from each check's `host-memory.txt`)", "", "| check | before | after |", "|---|---|---|"]
-    for name in ("runner-reset", "shed-cost", "one-x", "cpu-tools", "k6-capacity"):
+    for name in ("runner-reset", "shed-cost", "one-x", "cpu-tools", "k6-capacity", "k6-capacity-a6"):
         f = root / name / "host-memory.txt"
         if f.exists():
             used = re.findall(r"used = (\S+)", f.read_text())

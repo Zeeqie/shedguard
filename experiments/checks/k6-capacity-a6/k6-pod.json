@@ -1,0 +1,241 @@
+{
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+        "creationTimestamp": "2026-12-12T07:45:35Z",
+        "generateName": "k6-capacity-6x-",
+        "generation": 1,
+        "labels": {
+            "app": "k6",
+            "batch.kubernetes.io/controller-uid": "6d067e5a-c5ce-4f5f-8f60-251aafb7aa58",
+            "batch.kubernetes.io/job-name": "k6-capacity-6x",
+            "controller-uid": "6d067e5a-c5ce-4f5f-8f60-251aafb7aa58",
+            "job-name": "k6-capacity-6x",
+            "k6-run": "capacity-6x"
+        },
+        "name": "k6-capacity-6x-r9c44",
+        "namespace": "shop",
+        "ownerReferences": [
+            {
+                "apiVersion": "batch/v1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "Job",
+                "name": "k6-capacity-6x",
+                "uid": "6d067e5a-c5ce-4f5f-8f60-251aafb7aa58"
+            }
+        ],
+        "resourceVersion": "4946",
+        "uid": "5828643c-00ed-4981-9175-2cbccdfa110a"
+    },
+    "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+            {
+                "args": [
+                    "run",
+                    "-q",
+                    "--out",
+                    "json=/out/k6-capacity-6x.json.gz",
+                    "-e",
+                    "LEVEL=6",
+                    "-e",
+                    "PATH_OVERRIDE=/livez",
+                    "/scripts/mix.js"
+                ],
+                "image": "grafana/k6:2.3.0@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "k6",
+                "resources": {
+                    "limits": {
+                        "cpu": "500m",
+                        "memory": "1536Mi"
+                    },
+                    "requests": {
+                        "cpu": "500m",
+                        "memory": "256Mi"
+                    }
+                },
+                "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                        "drop": [
+                            "ALL"
+                        ]
+                    }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                    {
+                        "mountPath": "/scripts",
+                        "name": "scripts"
+                    },
+                    {
+                        "mountPath": "/out",
+                        "name": "out"
+                    }
+                ]
+            }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "k3d-shedguard-server-0",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+            "runAsNonRoot": true,
+            "runAsUser": 12345,
+            "seccompProfile": {
+                "type": "RuntimeDefault"
+            }
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            },
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            }
+        ],
+        "volumes": [
+            {
+                "configMap": {
+                    "defaultMode": 420,
+                    "name": "k6-scripts"
+                },
+                "name": "scripts"
+            },
+            {
+                "hostPath": {
+                    "path": "/tmp/k6-out",
+                    "type": "Directory"
+                },
+                "name": "out"
+            }
+        ]
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T07:51:41Z",
+                "observedGeneration": 1,
+                "status": "False",
+                "type": "PodReadyToStartContainers"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T07:45:35Z",
+                "observedGeneration": 1,
+                "reason": "PodCompleted",
+                "status": "True",
+                "type": "Initialized"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T07:51:40Z",
+                "observedGeneration": 1,
+                "reason": "PodCompleted",
+                "status": "False",
+                "type": "Ready"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T07:51:40Z",
+                "observedGeneration": 1,
+                "reason": "PodCompleted",
+                "status": "False",
+                "type": "ContainersReady"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-12T07:45:35Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodScheduled"
+            }
+        ],
+        "containerStatuses": [
+            {
+                "allocatedResources": {
+                    "cpu": "500m",
+                    "memory": "256Mi"
+                },
+                "containerID": "containerd://064c5e8a38c56480ab6175e51ca0e446226988f224d3b8d27a2ef043da814a28",
+                "image": "sha256:0c6e79b98aff19c6f92e18fe17ac70f3dc3bb680a02ce09d126c44f2c3123b65",
+                "imageID": "docker.io/grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8",
+                "lastState": {},
+                "name": "k6",
+                "ready": false,
+                "resources": {
+                    "limits": {
+                        "cpu": "500m",
+                        "memory": "1536Mi"
+                    },
+                    "requests": {
+                        "cpu": "500m",
+                        "memory": "256Mi"
+                    }
+                },
+                "restartCount": 0,
+                "started": false,
+                "state": {
+                    "terminated": {
+                        "containerID": "containerd://064c5e8a38c56480ab6175e51ca0e446226988f224d3b8d27a2ef043da814a28",
+                        "exitCode": 0,
+                        "finishedAt": "2026-12-12T07:51:39Z",
+                        "reason": "Completed",
+                        "startedAt": "2026-12-12T07:45:36Z"
+                    }
+                },
+                "user": {
+                    "linux": {
+                        "gid": 12345,
+                        "supplementalGroups": [
+                            12345
+                        ],
+                        "uid": 12345
+                    }
+                },
+                "volumeMounts": [
+                    {
+                        "mountPath": "/scripts",
+                        "name": "scripts"
+                    },
+                    {
+                        "mountPath": "/out",
+                        "name": "out"
+                    }
+                ]
+            }
+        ],
+        "hostIP": "172.18.0.3",
+        "hostIPs": [
+            {
+                "ip": "172.18.0.3"
+            }
+        ],
+        "observedGeneration": 1,
+        "phase": "Succeeded",
+        "podIP": "10.42.0.53",
+        "podIPs": [
+            {
+                "ip": "10.42.0.53"
+            }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-12-12T07:45:35Z"
+    }
+}

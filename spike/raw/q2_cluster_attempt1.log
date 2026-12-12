@@ -1,0 +1,48 @@
+error: timed out waiting for the condition on jobs/k6-r5
+WARN: job k6-r5 not complete
+scripts/sweep.sh: line 33:  2003 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 5 done
+error: timed out waiting for the condition on jobs/k6-r10
+WARN: job k6-r10 not complete
+scripts/sweep.sh: line 33:  2234 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 10 done
+error: timed out waiting for the condition on jobs/k6-r15
+WARN: job k6-r15 not complete
+scripts/sweep.sh: line 33:  2423 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 15 done
+error: timed out waiting for the condition on jobs/k6-r20
+WARN: job k6-r20 not complete
+scripts/sweep.sh: line 33:  2627 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 20 done
+error: timed out waiting for the condition on jobs/k6-r25
+WARN: job k6-r25 not complete
+scripts/sweep.sh: line 33:  2860 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 25 done
+error: timed out waiting for the condition on jobs/k6-r30
+WARN: job k6-r30 not complete
+scripts/sweep.sh: line 33:  3067 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 30 done
+error: timed out waiting for the condition on jobs/k6-r40
+WARN: job k6-r40 not complete
+scripts/sweep.sh: line 33:  3267 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 40 done
+error: timed out waiting for the condition on jobs/k6-r60
+WARN: job k6-r60 not complete
+scripts/sweep.sh: line 33:  3457 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 60 done

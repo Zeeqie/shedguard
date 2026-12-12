@@ -1,0 +1,124 @@
+# Experiment plan (pre-registered)
+
+Status: **DRAFT — every threshold is PROPOSED** until this file is committed. After the commit, changes go only into "Changes to this plan" (dated, with a reason) and are never edited silently. No experiment runs before this file is committed.
+
+## Fixed setup (all local experiments)
+
+| Item | Value |
+|---|---|
+| Cluster | k3d, 1 server node, Traefik disabled, Docker Desktop 6 GB / 8 CPUs (D1) |
+| App pod | CPU request = limit = 250m, memory 128Mi (D2) |
+| HPA | `averageUtilization: 70` (175m) (D3); minReplicas 1, **maxReplicas 3 (PROPOSED)**; scale-down stabilisation 300 s (default) |
+| HPA controller defaults (k3s, not overridden) | tolerance **0.1** (`--horizontal-pod-autoscaler-tolerance`), sync period **15 s** (`--horizontal-pod-autoscaler-sync-period`), scale-up stabilisation 0 s, scale-down 300 s. **metrics-server resolution: not yet known.** It's read from the deployment args on Day 1 (`kubectl -n kube-system get deploy metrics-server -o jsonpath='{..args}'`) and recorded in the fingerprint. The spike saw `kubectl top` lag about 15 s, but that wasn't measured precisely |
+| Why tolerance matters (E4) | The HPA only acts when \|u / 0.70 − 1\| > 0.1, so scale-out needs u > 0.77. If a policy holds u around 0.6–0.75, the ratio stays within ±10% and **no scale-out happens**. That's the mechanism E4 tests |
+| Probes (identical in every condition) | readiness `GET /readyz` and liveness `GET /livez`, both **outside the shedder** (never shed) and doing no simulated work. Readiness: period 5 s, timeout 1 s, failureThreshold 3. Liveness (lenient, so OFF isn't turned into a restart experiment): period 10 s, timeout 10 s, failureThreshold 6 (≈ 60 s of failures before a restart). Probes still share the uvicorn worker (INC-1), so OFF can still fail them. That's real behaviour and it's counted, not hidden. PROPOSED values |
+| Container restarts | counted per run (`restartCount` before and after, cross-checked with `increase(kube_pod_container_status_restarts_total[run])`) and **reported next to E1** for every condition |
+| Why maxReplicas 3 | 3 replicas at their 250m limit serve about 3 × (1× / 0.7) ≈ 4.3×. At 6× the cluster stays overloaded even after full scale-out, so shedding has something to do the whole time (Netflix's case is overload beyond what autoscaling absorbs). With maxReplicas ≥ 6 the overload would end once scale-out finished. |
+| Per-request cost | work_ms = 10 on every route (equal cost, so the mix % = CPU share) |
+| Load generator | k6 2.3.0 as an in-cluster Job (D5), CPU request/limit 500m (a choice, verified Day 2), `constant-arrival-rate` (open model) with `timeUnit: 1m` so every rate is an integer, timeout 5 s. **VUs per route scenario: `preAllocatedVUs = maxVUs = ceil(rate/s × 5 s × 1.5)`** (≈ 680 total at 6×), so a collapsed server can't run k6 out of VUs. In the spike, VU shortage caused `dropped_iterations` (240 at 60 req/s). k6 memory at this VU count is unmeasured; it's measured on Day 2 and sets the Job's memory limit |
+| 1× | **15.0 req/s** (SPIKE, D4). Re-measured on Day 1 with the real app. A move > 10% → change entry |
+| 6× | **90 req/s** total |
+| Retries | k6 does **not** retry (measures the server, not client behaviour). Retry-After is checked for presence only (E6) |
+
+### Fixed traffic mix (PROPOSED)
+
+| Route | Priority | Share | 0.5× (warm-up) | 0.8× (E5b) | 1× | 6× |
+|---|---|---|---|---|---|---|
+| `/checkout` | CRITICAL | 20% | 180/2min | 144/min | 180/min | 1080/min |
+| `/search` | DEGRADED | 35% | 315/2min | 252/min | 315/min | 1890/min |
+| `/recommendations` | BEST_EFFORT | 30% | 270/2min | 216/min | 270/min | 1620/min |
+| `/analytics` | BULK | 15% | 135/2min | 108/min | 135/min | 810/min |
+| total | | 100% | 7.5 req/s | 12 req/s | 15 req/s | 90 req/s |
+
+Each route is its own k6 scenario at a fixed rate (not random sampling), so every run sends exactly the same request counts. Requests carry the tag `route:<name>`.
+
+### Shedding policy bands (PROPOSED; u = pod CPU / request, 1 s window)
+
+| u | Shed |
+|---|---|
+| ≤ 0.70 (HPA target) | nothing |
+| 0.70 – 0.80 | BULK |
+| 0.80 – 0.90 | + BEST_EFFORT |
+| 0.90 – 0.97 | + DEGRADED |
+| > 0.97 | + CRITICAL |
+
+Shed = immediate 503 with `Retry-After: 1`, counted in `shedguard_shed_total{priority}`.
+
+### Run shape (every load run)
+
+| Phase | Duration | Load |
+|---|---|---|
+| Reset | — | `helm upgrade --install` with the condition's values; wait until 1 replica is Ready and the pod is idle (< 25m CPU for 10 s) |
+| Warm-up | 60 s | **0.5× = 7.5 req/s** (u ≈ 0.35): the 1× per-route rates with `timeUnit: 2m`, so they stay integers. Below every shedding band and the HPA threshold, so no shedding or scaling happens before measurement. Scenario tag `phase:warmup`, excluded from every metric |
+| Measure | 300 s | 6× (E1–E4), 0.8× (E5b) or 1× (E5-info); scenarios start at `startTime: 60s`, tag `phase:measure` |
+| Cool-down | 60 s | 0, still recording replicas |
+
+### Measurement window (E1, E2, E3, E4)
+
+**Primary window = the whole 300 s measure phase, t = 60 s → 360 s of the run, including the scale-out period.** Scale-out isn't excluded because the minutes before new replicas are Ready are exactly when shedding has to protect /checkout, and excluding them would flatter both conditions. Warm-up (0–60 s) and cool-down are always excluded. **Secondary window** (reported, never pass/fail): the last 120 s (t = 240 → 360 s), the steady state once scale-out is done. E3 scale-out time is measured from t = 60 s (6× start).
+
+Conditions are **interleaved** (OFF, ON, OFF, ON, …), not blocked, so host drift and swap growth don't line up with a condition. Run order is in each results file.
+
+### Metric sources
+
+| Name | Source (exact) |
+|---|---|
+| checkout success | k6 summary `metrics["checks{route:checkout,phase:measure}"].values.rate` (check = status 200). The submetric is forced by a threshold on those tags |
+| checkout latency | k6 `metrics["http_req_duration{route:checkout,phase:measure}"].values["p(50)"]`, `["p(99)"]` (all responses, including errors/timeouts, so failures aren't hidden) |
+| secondary window | the same k6 fields are computed from the run's k6 JSON-lines output (`--out json`), filtered to t = 240–360 s by the summariser |
+| server-side cross-check | PromQL `histogram_quantile(0.99, sum by (le) (rate(shedguard_request_duration_seconds_bucket{route="/checkout"}[1m])))` |
+| shed count | PromQL `sum(increase(shedguard_shed_total[<measure window>]))` |
+| replicas Ready | PromQL `kube_deployment_status_replicas_ready{deployment="shop"}` (5 s scrape), plus a `kubectl get pods -w` timestamp log as the primary source |
+| scale-out time | first time `replicas_ready ≥ 2` minus the start of the 6× phase (s) |
+| goodput | k6 `metrics["http_reqs{expected_response:true,phase:measure}"].values.count` / 300, across all routes |
+| validity | k6 `metrics["dropped_iterations"].values.count` (measure phase); achieved rate = `metrics["http_reqs{phase:measure}"].values.count` / 300 |
+
+## Experiments
+
+| Exp | Hypothesis | Metric | Method | Runs | Pass / fail (PROPOSED) |
+|---|---|---|---|---|---|
+| **E1** Critical availability | With shedding ON, /checkout stays available at 6×. With it OFF it degrades | checkout success | 6×, mix above, OFF vs ON, interleaved | 5 + 5 | PASS if the ON median ≥ 99.0% **and** the ON minimum > the OFF maximum. Restarts reported alongside. **Known risk (1-pod phase, before scale-out):** /checkout alone is 18 req/s × 10 ms = 180m = **u 0.72** before shed overhead. With the spike's measured all-in cost (175m / 15 req/s ≈ 11.7 ms per request) it's ≈ 210m = **u 0.84**. On top of that comes the cost of shedding the other 72 req/s, which is unmeasured. If the total passes 0.97, CRITICAL is shed during the 1-pod phase and 99% may be missed. The Day 1 shed-cost check decides whether an amend commit is needed before E1. The 99% threshold stays |
+| **E2** Critical latency | ON keeps /checkout p99 near unloaded latency | checkout p50/p99 (k6), server p99 cross-check | same runs as E1 | (E1) | PASS if the ON median p99 ≤ 250 ms **and** ON median p99 < OFF median p99. 250 ms ≈ 10× the spike's p99 at 5 req/s (25.5 ms) |
+| **E3** Autoscaling still works | Shedding above the target doesn't delay scale-out | scale-out time; max Ready replicas | same runs as E1 | (E1) | PASS if ON reaches maxReplicas (3) in every run **and** ON median scale-out time ≤ OFF median + 15 s (one HPA sync) |
+| **E4** Ablation: wrong threshold | Shedding starting **below** the target (ON-LOW: every band moved down 0.20, so BULK sheds above u = 0.50) caps CPU under 70% and starves the HPA | max Ready replicas, scale-out time, goodput, checkout success | 6×, ON (correct bands) vs ON-LOW, interleaved as pairs | 5 + 5 | Per pair, **starved** = ON-LOW max Ready replicas < ON max Ready replicas, **or** ON-LOW scale-out time ≥ ON scale-out time + 30 s (never reaching 2 replicas counts as ∞). **CONFIRMED** if ≥ 4 of 5 pairs are starved; **REFUTED** if ≤ 1 of 5; otherwise **INCONCLUSIVE**. Goodput and checkout success are reported for both, not pass/fail. The result is reported whichever way it goes |
+| **E5a** Negative control: OFF | No shedding when disabled | shed count | all E1 OFF runs | (5) | PASS if shed count = 0 exactly in every run |
+| **E5b** Negative control: no false shedding | At 0.8× (12 req/s, u ≈ 0.56) nothing is shed | shed count / total requests; checkout success | 0.8× for 300 s, ON | 5 | PASS if the shed fraction ≤ 0.5% in every run **and** checkout success = 100%. Not run at 1×, because 1× is *defined* as u = 0.70, exactly the BULK threshold (a knife-edge) |
+| **E5-info** Shedding at exactly 1× | (none: informational) | shed fraction per route | 1× for 300 s, ON | 5 | **Not pass/fail.** Shed fraction reported per run (median, min/max) |
+| **E6** Test the tests | The unit tests catch broken policies | pytest exit code per mutant | apply each seeded mutant (patch in `experiments/mutants/`), run the unit tests, revert | 1 per mutant (deterministic) | PASS if every mutant gives ≥ 1 failing test: (m1) inverted priority order, (m2) threshold off-by-one (`<` vs `≤` at 0.70), (m3) CRITICAL shed first, (m4) `Retry-After` missing, (m5) sheds below the HPA target |
+| **E7** Optional cloud | The E1 ON result holds on real nodes | checkout success, p99, scale-out time | E1 ON only on EKS, same mix and load in req/s, k6 in-cluster. Only if D7 = GO | 3 | Reported side by side with local, not pass/fail (different hardware). Same run shape |
+
+## Fingerprint (required in every results file)
+
+`date_utc, git_sha (+dirty flag), mac_model, cpu (model, perf/eff cores), host_ram_bytes, macos, docker_desktop_limits (cpus, mem_bytes), docker client/server, k3d, k3s/k8s node version, container runtime, kernel, kubectl, helm, kube-prometheus-stack chart version, k6 version + image digest, app image digest, base image digest, condition values file hash, run order index, host swap/memory_pressure before and after (+ ⚠ if swap grew > 100 MB), validity verdict (VALID / INVALID + reason)`. For E7, add region, instance types, node AMI, and cluster version.
+
+## Run validity rules
+
+| Rule | Consequence |
+|---|---|
+| k6 `dropped_iterations` > 0 in the measure phase | run **INVALID** |
+| achieved rate < 98% of target (6×: < 88.2 req/s; 1×: < 14.7 req/s; 0.8×: < 11.76 req/s) | run **INVALID** |
+| at the start of the measure phase (t = 60 s): Ready replicas > 1, **or** `shedguard_shed_total` > 0 since the reset | run **INVALID** (the warm-up already scaled or shed, so the run didn't start from the defined state) |
+| host swap grew > 100 MB between before and after | run **flagged ⚠** in the summary (still valid). If ⚠ runs cluster in one condition, that's noted next to the result |
+
+Invalid runs are **kept in raw/, counted in the summary** ("valid n / attempted n" per condition) **and re-run** until each condition has its required number of valid runs. They're never silently dropped. If more than 2 runs in one condition are invalid, stop and investigate before re-running (new incident entry).
+
+## Known unknowns (checked before any experiment)
+
+| Unknown | Check | When |
+|---|---|---|
+| CPU cost of a shed 503 (middleware + metrics + response). The bands assume a shed request costs much less than the 10 ms of work | Measure cgroup CPU per shed request at a fixed rate with everything forced to shed | Day 1, before any experiment |
+| 1× with the real app (middleware, metrics) | Repeat Q3 (3 runs) | Day 1 |
+| k6 CPU/memory at about 680 VUs in-cluster | `kubectl top` during a dry run (no results recorded) | Day 2, before E1 |
+| Monitoring stack RAM | `kubectl top pods -n monitoring` after install | Day 1 |
+
+If any check changes a number or threshold in this plan, the change goes in its **own commit** (`docs: amend experiments plan – <what>`) with a dated row below giving the measured reason, before any experiment that depends on it runs.
+
+## Reporting rules
+
+Raw k6 JSON and Prometheus range exports are committed under `experiments/results/<exp>/raw/`. Summaries are regenerated by script and must be byte-identical (checked in CI). Every run is reported, including failures and outliers. Excluding a run requires a dated change entry giving the reason (for example swap ⚠), and the excluded run stays in raw/.
+
+## Changes to this plan
+
+| Date | Change | Reason |
+|---|---|---|
+| — | (none yet) | |

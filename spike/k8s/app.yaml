@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: spike, labels: {app: spike}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: spike}}
+  template:
+    metadata: {labels: {app: spike}}
+    spec:
+      containers:
+      - name: app
+        image: shedguard-spike:0.1
+        imagePullPolicy: Never
+        ports: [{name: http, containerPort: 8000}]
+        resources:                      # request = limit: one known CPU budget
+          requests: {cpu: 250m, memory: 128Mi}
+          limits:   {cpu: 250m, memory: 128Mi}
+        readinessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 5}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: spike, labels: {app: spike}}
+spec:
+  selector: {app: spike}
+  ports: [{name: http, port: 80, targetPort: http}]

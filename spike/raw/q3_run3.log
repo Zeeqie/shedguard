@@ -1,0 +1,12 @@
+scripts/sweep.sh: line 33:  5058 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 13 done
+scripts/sweep.sh: line 33:  5216 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 15 done
+scripts/sweep.sh: line 33:  5345 Terminated: 15          ( while true; do
+    echo "## $(date -u +%H:%M:%S)"; kubectl top pod --no-headers 2>&1; sleep 5;
+done ) > "$P.top.txt"
+level 17 done

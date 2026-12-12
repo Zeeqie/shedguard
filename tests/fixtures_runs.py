@@ -9,6 +9,7 @@ from pathlib import Path
 from experiments import analysis as A
 
 T0 = 1_000_000.0  # k6 start, VM clock
+KSM_POD = "kps-kube-state-metrics-0"
 
 
 def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int = 300,
@@ -18,11 +19,14 @@ def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int
              dropped: int = 0, dropped_warmup: int = 0, drop_submetrics: bool = True, reqs: int | None = None, good: int | None = None,
              route_reqs: dict | None = None, restarts: int = 0, swap: tuple = (3700.0, 3710.0),
              k6_exit: int = 0, omit: tuple = (), write_validity: bool = True,
-             local_root: Path | None = None) -> Path:
+             local_root: Path | None = None, stale: dict | None = None) -> Path:
     """One run folder. ready_at: seconds after the measure start at which pod 2, pod 3, ...
     become Ready (negative = before the measure start). dropped goes to the measure_checkout
     scenario, dropped_warmup to warmup_checkout (k6 tags dropped_iterations by scenario only).
-    local_root: also write a JSON-lines file there and point k6-jsonl.json at it, like the runner."""
+    local_root: also write a JSON-lines file there and point k6-jsonl.json at it, like the runner.
+    stale: {pod: shed_total} for a previous run's pod that is still alive when the export window
+    opens (t0 - 30 s, before the reset's uninstall): samples at t0 - 30 and t0 - 25 only, in
+    every pod-labelled export, like run-02-on in E5b (INC-6)."""
     d = raw / f"run-{idx:02d}-{cond}"
     (d / "prom").mkdir(parents=True)
     m_start, m_end = T0 + A.WARMUP_S, T0 + A.WARMUP_S + measure_s
@@ -67,8 +71,12 @@ def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int
 
     ts = [T0 - 30 + 5 * k for k in range(int((end - (T0 - 30)) / 5) + 1)]
     replicas = [[t, str(1 + sum(1 for ra in ready_at if m_start + ra <= t))] for t in ts]
+    # Real label sets: replicas_ready's `pod` is the kube-state-metrics exporter pod, and the
+    # restarts export (kube_pod_*) also reports the k6 pod.
     w("prom/replicas_ready.json", {"status": "success", "data": {"resultType": "matrix", "result": [
-        {"metric": {"deployment": "shop"}, "values": replicas}]}})
+        {"metric": {"deployment": "shop", "pod": KSM_POD}, "values": replicas}]}})
+    w("prom/restarts.json", {"status": "success", "data": {"resultType": "matrix", "result": [
+        {"metric": {"pod": pod}, "values": [[t, "0"] for t in ts]} for pod in ["k6-run", "shop-1"]]}})
 
     def shed_val(t: float) -> str:
         if t < m_start:
@@ -76,8 +84,15 @@ def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int
         if t >= m_end:
             return str(shed_at_60 + shed)
         return str(shed_at_60 + shed * (t - m_start) / measure_s)
+    stale = stale or {}
+    stale_ts = [T0 - 30, T0 - 25]
     w("prom/shed_total.json", {"status": "success", "data": {"resultType": "matrix", "result": [
-        {"metric": {"pod": "shop-1", "priority": "bulk"}, "values": [[t, shed_val(t)] for t in ts]}]}})
+        {"metric": {"pod": "shop-1", "priority": "bulk"}, "values": [[t, shed_val(t)] for t in ts]}] + [
+        {"metric": {"pod": pod, "priority": "bulk"}, "values": [[t, str(v)] for t in stale_ts]}
+        for pod, v in sorted(stale.items())]}})
+    w("prom/cpu_utilization.json", {"status": "success", "data": {"resultType": "matrix", "result": [
+        {"metric": {"pod": "shop-1"}, "values": [[t, "0.5"] for t in ts]}] + [
+        {"metric": {"pod": pod}, "values": [[t, "0.9"] for t in stale_ts]} for pod in sorted(stale)]}})
     w("prom/shed_increase.json", {"status": "success", "data": {"resultType": "vector", "result": [
         {"metric": {}, "value": [m_end, str(shed)]}]}})
     by = shed_by_pri if shed_by_pri is not None else {"bulk": shed, "best_effort": 0.0,
@@ -99,7 +114,7 @@ def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int
         w("k6-jsonl.json", {"file": str(jl), "sha256": "0" * 64, "bytes": jl.stat().st_size})
     (d / "fingerprint.txt").write_text(f"git_sha: abc123 (clean)\nvalues_file: charts/shop/values-{cond}.yaml sha256:x\n")
     if write_validity:
-        (d / "validity.json").write_text(json.dumps(A.validity_doc(A.read_run(d))))
+        (d / "validity.json").write_text(json.dumps(A.validity_record(A.read_run(d))))
     return d
 
 

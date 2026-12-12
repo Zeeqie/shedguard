@@ -626,7 +626,7 @@ def run(exp: str, cond: str, run_index: int, cfg: dict | None, smoke: bool) -> i
         prom_exports(run_dir, t0 - 30, t_end_host + offset - 10, m_end, measure_s)
     write_json(run_dir / "run.json", meta)
     sh("kubectl", "-n", NS, "delete", "job", job, "--wait=false", check=False)
-    v = A.validity_doc(A.read_run(run_dir))
+    v = A.validity_record(A.read_run(run_dir))
     write_json(run_dir / "validity.json", v)
     log(f"validity: {v['verdict']} {v['reasons'] or ''} {v['warnings'] or ''}")
     log(f"done: {run_dir.relative_to(REPO)}")

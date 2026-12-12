@@ -29,12 +29,28 @@ TITLES = {"e1": "E1 critical availability (+ E2, E3, E5a from the same runs)",
           "e5info": "E5-info shedding at exactly 1×"}
 
 
-def check_stored_validity(run_dir: Path, run: A.Run) -> None:
-    stored = run_dir / "validity.json"
-    if stored.is_file():
-        want = json.loads(json.dumps(A.validity_doc(run)))
-        if A.load_json(stored) != want:
-            raise SystemExit(f"{run_dir}: validity.json differs from the value recomputed from raw/")
+def check_stored_validity(run_dir: Path, run: A.Run) -> dict | None:
+    """A8: validity.json is never edited. If it differs from the value recomputed from raw/:
+    made by a different analysis (analysis_sha differs or is missing) -> return the stored doc
+    so SUMMARY.md shows both; made by this same analysis -> stop (raw or stored file changed)."""
+    stored_path = run_dir / "validity.json"
+    if not stored_path.is_file():
+        return None
+    stored = A.load_json(stored_path)
+    sha = stored.get("analysis_sha")
+    want = json.loads(json.dumps(A.validity_doc(run)))
+    if {k: v for k, v in stored.items() if k != "analysis_sha"} == want:
+        return None
+    if sha == A.ANALYSIS_SHA:
+        raise SystemExit(f"{run_dir}: validity.json differs from the value recomputed from raw/ "
+                         "with the same analysis")
+    return stored
+
+
+def verdict_text(doc: dict) -> str:
+    v = doc.get("verdict", "?")
+    reasons = doc.get("reasons") or []
+    return v + (f" ({'; '.join(reasons)})" if reasons else "")
 
 
 def fingerprint(run_dir: Path) -> dict[str, str]:
@@ -63,8 +79,7 @@ def summarise(exp: str, base: Path = RESULTS) -> str:
     exp_dir = base / exp
     raw = exp_dir / "raw"
     runs = A.load_runs(raw)
-    for r in runs:
-        check_stored_validity(raw / r.path, r)
+    recorded = {r.path: d for r in runs if (d := check_stored_validity(raw / r.path, r)) is not None}
     n = cfg["runs"]
     conds = cfg["conditions"]
     counted = {c: A.counted(runs, c, n) for c in conds}
@@ -181,6 +196,23 @@ def summarise(exp: str, base: Path = RESULTS) -> str:
         L.append(f"| {r.path} | {status(r, counted_ids)} | {'; '.join(r.reasons) or '—'} | {cells} | "
                  f"{flags(r) or '—'} |")
     L.append("")
+
+    if recorded:
+        L.append("## Stored validity differs from the recomputed one (A8)")
+        L.append("")
+        L.append("`validity.json` was written at run time by an earlier analysis and is kept unedited. "
+                 "Every table above follows the recomputed validity (current analysis "
+                 f"`{A.ANALYSIS_SHA[:12]}`).")
+        L.append("")
+        L.append("| Run | As recorded | Recomputed (current analysis) | Recorded analysis |")
+        L.append("|---|---|---|---|")
+        by_path = {r.path: r for r in runs}
+        for path, doc in sorted(recorded.items()):
+            now = A.validity_doc(by_path[path])
+            sha = doc.get("analysis_sha")
+            L.append(f"| {path} | {verdict_text(doc)} | {verdict_text(now)} | "
+                     f"{'`' + sha[:12] + '`' if sha else 'not recorded'} |")
+        L.append("")
 
     L.append("## Environment (fingerprint.txt per run; distinct values)")
     L.append("")

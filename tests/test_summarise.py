@@ -9,7 +9,7 @@ import pytest
 
 from experiments import analysis as A
 from experiments import summarise as S
-from tests.fixtures_runs import make_run
+from tests.fixtures_runs import T0, make_run
 
 
 def e1(tmp_path, on: list[dict], off: list[dict]):
@@ -174,12 +174,100 @@ def test_missing_file_is_invalid_not_error(tmp_path):
     assert not r.valid and r.reasons == ["incomplete: missing k6-summary.json"]
 
 
-def test_stored_validity_mismatch_stops_the_summariser(tmp_path):
-    runs_dir = tmp_path / "e1" / "raw"
-    d = make_run(runs_dir, 1, "on")
-    (d / "validity.json").write_text(json.dumps({"verdict": "INVALID"}))
-    with pytest.raises(SystemExit, match="validity.json differs"):
+def test_stored_validity_mismatch_same_analysis_stops_the_summariser(tmp_path):
+    d = make_run(tmp_path / "e1" / "raw", 1, "on")
+    (d / "validity.json").write_text(json.dumps({"verdict": "INVALID", "analysis_sha": A.ANALYSIS_SHA}))
+    with pytest.raises(SystemExit, match="validity.json differs .* same analysis"):
         S.summarise("e1", tmp_path)
+
+
+@pytest.mark.parametrize("sha", [None, "0" * 64])
+def test_stored_validity_from_other_analysis_is_shown_not_halted(tmp_path, sha):
+    # A8: e.g. written before analysis_sha existed (None) or by an older analysis.
+    d = make_run(tmp_path / "e1" / "raw", 1, "on")
+    stored = {"run": d.name, "verdict": "INVALID", "reasons": ["shed_total 5 > 0 at t = 60 s"]}
+    if sha:
+        stored["analysis_sha"] = sha
+    before = json.dumps(stored)
+    (d / "validity.json").write_text(before)
+    text = S.summarise("e1", tmp_path)
+    section = text.split("## Stored validity differs from the recomputed one (A8)")[1].split("## Environment")[0]
+    want_sha = "`000000000000`" if sha else "not recorded"
+    assert f"| run-01-on | INVALID (shed_total 5 > 0 at t = 60 s) | VALID | {want_sha} |" in section
+    assert "| run-01-on | valid, counted |" in text  # tables follow the recomputed verdict
+    assert (d / "validity.json").read_text() == before  # raw files are never edited
+
+
+def test_matching_stored_validity_shows_no_a8_section(tmp_path):
+    make_run(tmp_path / "e1" / "raw", 1, "on")
+    assert "Stored validity differs" not in S.summarise("e1", tmp_path)
+
+
+def test_validity_record_carries_analysis_sha(tmp_path):
+    d = make_run(tmp_path / "e1" / "raw", 1, "on")
+    assert json.loads((d / "validity.json").read_text())["analysis_sha"] == A.ANALYSIS_SHA
+
+
+# ---------- A8: stale series from the previous run's pod (INC-6) ----------
+
+def test_stale_series_from_previous_pod_not_counted(tmp_path):
+    r = A.read_run(make_run(tmp_path / "raw", 2, "on", level="0.8", ready_at=(), stale={"shop-prev": 5.0}))
+    assert r.valid, r.reasons
+    assert r.m["shed_at_60"] == 0 and r.m["shed_whole_run"] == 0 and r.m["shed_counter_delta"] == 0
+    assert r.m["excluded_pods"] == ["shop-prev"] and r.warnings == []
+
+
+def test_own_pod_shedding_still_counts_with_stale_series_present(tmp_path):
+    r = A.read_run(make_run(tmp_path / "raw", 2, "on", shed_at_60=2.0, shed=7.0, stale={"shop-prev": 5.0}))
+    assert r.m["shed_at_60"] == 2 and r.m["shed_whole_run"] == 9 and r.m["shed_counter_delta"] == 7
+    assert not r.valid and r.reasons == ["shed_total 2 > 0 at t = 60 s"]
+
+
+def test_foreign_pod_in_measure_window_is_flagged(tmp_path):
+    d = make_run(tmp_path / "raw", 1, "on", write_validity=False)
+    p = d / "prom" / "shed_total.json"
+    doc = json.loads(p.read_text())
+    doc["data"]["result"].append({"metric": {"pod": "ghost", "priority": "bulk"},
+                                  "values": [[T0 + A.WARMUP_S + 5, "0"]]})
+    p.write_text(json.dumps(doc))
+    r = A.read_run(d)
+    assert r.warnings == ["pods not in this run have Prometheus samples in the measure window: ghost"]
+
+
+def test_exporter_and_k6_pods_are_not_stale(tmp_path):
+    # replicas_ready's pod label is the kube-state-metrics pod: it must stay; the k6 pod in the
+    # restarts export is dropped but isn't a stale app pod (no warning, not in excluded_pods).
+    r = A.read_run(make_run(tmp_path / "raw", 1, "on"))
+    assert r.valid and r.m["ready_at_60_prom"] == 1 and r.warnings == [] and r.m["excluded_pods"] == []
+
+
+def test_every_recorded_export_is_classified():
+    # A8: each export the runner writes has an explicit pod-label rule (committed smoke run).
+    q = json.loads((A.Path(__file__).resolve().parents[1] / "experiments/checks/runner-smoke/run-02-on/prom/queries.json")
+                   .read_text())
+    classified = set(A.APP_POD_EXPORTS) | set(A.SUBJECT_POD_EXPORTS) | set(A.UNFILTERED_EXPORTS)
+    assert set(q) == classified
+
+
+def test_series_without_pod_label_are_kept():
+    doc = {"status": "success", "data": {"result": [{"metric": {"deployment": "shop"}, "values": []},
+                                                    {"metric": {"pod": "x"}, "values": []}]}}
+    kept, dropped = A.restrict_to_pods(doc, {"y"})
+    assert [s["metric"] for s in kept["data"]["result"]] == [{"deployment": "shop"}]
+    assert [s["metric"] for s in dropped] == [{"pod": "x"}]
+
+
+def test_e5a_passes_when_only_the_previous_on_pod_shed(tmp_path):
+    # E1 interleaving OFF, ON, OFF, ...: every OFF run after an ON run sees that ON pod's shed
+    # count in its first export samples. OFF itself never shed -> E5a PASS, every run valid.
+    raw = tmp_path / "e1" / "raw"
+    for k in range(5):
+        make_run(raw, 2 * k + 1, "off", stale={"shop-on-prev": 40.0} if k else None, **OFF_BAD)
+        make_run(raw, 2 * k + 2, "on", shed=40.0, **ON_GOOD)
+    runs = A.load_runs(raw)
+    assert all(r.valid for r in runs), [r.reasons for r in runs if not r.valid]
+    verdict, why = A.verdict_e5a(runs)
+    assert verdict == "PASS" and "(0, 0, 0, 0, 0)" in why
 
 
 # ---------- E2, E3 ----------

@@ -12,12 +12,17 @@ VM - host measured at the start and end of the run; host times are converted wit
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
 from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
+
+# Hash of this module, read once at import: recorded in validity.json so the summariser can
+# tell "the analysis changed since the run" from "the stored file doesn't match" (A8).
+ANALYSIS_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 INF = math.inf
 BASE_RPS = Fraction(15)       # 1x (D4, A3)
@@ -100,6 +105,39 @@ def prom_value_at(doc: dict, t: float, by: tuple[str, ...] = ()) -> dict | None:
         if pts:
             out[tuple(s["metric"].get(k, "") for k in by)] = pts[-1][1]
     return out
+
+
+# A8: how each Prometheus export (scripts/run_experiment.py prom_exports) treats the `pod` label.
+# APP: shedguard_* metrics, pod = the app pod scraped -> keep only the run's own pods; a foreign
+#      pod with samples in the measure window is flagged (the aggregates below sum the same metrics).
+# SUBJECT: kube-state-metrics kube_pod_*, pod = the pod reported on (shop pods and the k6 pod)
+#      -> keep only the run's own pods.
+# UNFILTERED: replicas_ready (kube_deployment_*: pod = the kube-state-metrics exporter pod, not a
+#      shop pod) and the aggregated queries (no pod label: summed in Prometheus, can't be filtered).
+APP_POD_EXPORTS = ("cpu_utilization", "requests_total", "shed_total")
+SUBJECT_POD_EXPORTS = ("restarts",)
+UNFILTERED_EXPORTS = ("checkout_bucket_rate_1m", "checkout_p99_1m", "checkout_p99_window", "replicas_ready",
+                      "requests_increase", "shed_increase", "shed_increase_by_priority")
+
+
+def run_pods(watch: list[dict]) -> set[str]:
+    """The run's own pods (A8): every pod the pods watch saw alive. A pod seen only while being
+    deleted (the previous release's pod still terminating) isn't one of them."""
+    return {ev["pod"] for ev in watch if ev["type"] != "DELETED" and not ev.get("deleting")}
+
+
+def restrict_to_pods(doc: dict, pods: set[str]) -> tuple[dict, list[dict]]:
+    """A8: drop every series whose `pod` label isn't one of the run's pods (series without a pod
+    label are kept). Only for APP_POD_EXPORTS and SUBJECT_POD_EXPORTS. Returns (doc, dropped)."""
+    if doc.get("status") != "success":
+        return doc, []
+    keep, drop = [], []
+    for s in doc["data"]["result"]:
+        pod = s.get("metric", {}).get("pod")
+        (drop if pod is not None and pod not in pods else keep).append(s)
+    if not drop:
+        return doc, []
+    return {**doc, "data": {**doc["data"], "result": keep}}, drop
 
 
 def prom_counter_whole_run(doc: dict) -> float | None:
@@ -211,13 +249,32 @@ def _read_complete_run(run_dir: Path, index: int, cond: str) -> Run:
     meta = load_json(run_dir / "run.json")
     summary = load_json(run_dir / "k6-summary.json")
     watch = load_jsonl(run_dir / "pods-watch.jsonl")
-    prom = {p.stem: load_json(p) for p in sorted((run_dir / "prom").glob("*.json"))}
     level, measure_s = str(meta["level"]), int(meta["measure_s"])
     t0 = float(meta["t0_vm"])
     m_start, m_end = t0 + WARMUP_S, t0 + WARMUP_S + measure_s
     offset = float(meta["clock_offset_vm_minus_host_s"])
     reasons: list[str] = []
     warnings: list[str] = []
+
+    # A8: pod-labelled exports keep only the run's own pods (pods watch). The export window
+    # opens at t0 - 30 s, before the reset's helm uninstall, so it can hold the previous run's
+    # pod (INC-6). The aggregated queries can't be filtered: they only cover the measure window,
+    # so a foreign app pod with samples there is flagged.
+    pods = run_pods(watch)
+    prom: dict[str, dict] = {}
+    excluded: set[str] = set()
+    late: set[str] = set()
+    for p in sorted((run_dir / "prom").glob("*.json")):
+        prom[p.stem] = load_json(p)
+        if p.stem in APP_POD_EXPORTS or p.stem in SUBJECT_POD_EXPORTS:
+            prom[p.stem], dropped_series = restrict_to_pods(prom[p.stem], pods)
+            if p.stem in APP_POD_EXPORTS:
+                for s in dropped_series:
+                    excluded.add(s["metric"]["pod"])
+                    if any(float(ts) >= m_start for ts, _ in s.get("values", [])):
+                        late.add(s["metric"]["pod"])
+    if late:
+        warnings.append(f"pods not in this run have Prometheus samples in the measure window: {', '.join(sorted(late))}")
 
     # --- validity (PLAN.md "Run validity rules") ---
     if meta.get("k6_exit_code") is None:
@@ -321,6 +378,7 @@ def _read_complete_run(run_dir: Path, index: int, cond: str) -> Run:
         "ready_at_60_watch": r60_watch,
         "ready_at_60_prom": r60_prom,
         "shed_at_60": shed60,
+        "excluded_pods": sorted(excluded),
     }
     if shed_count is None:
         reasons.append("Prometheus shed_increase query failed")
@@ -336,9 +394,14 @@ def validity_doc(run: Run) -> dict:
         "reasons": run.reasons,
         "warnings": run.warnings,
         "checks": {k: m.get(k) for k in ("dropped_iterations", "dropped_iterations_total", "achieved_rps", "ready_at_60_watch",
-                                          "ready_at_60_prom", "shed_at_60", "swap_growth_mb")},
+                                          "ready_at_60_prom", "shed_at_60", "swap_growth_mb", "excluded_pods")},
         "target_rps": float(target_rps(m["level"])) if m else None,
     }
+
+
+def validity_record(run: Run) -> dict:
+    """What the runner writes to validity.json: validity_doc plus the analysis that made it."""
+    return {**validity_doc(run), "analysis_sha": ANALYSIS_SHA}
 
 
 def load_runs(raw_dir: Path) -> list[Run]:

@@ -1,0 +1,1 @@
+{"data": {"result": [{"metric": {"priority": "bulk"}, "value": [1797093921.535, "3.050950879690837"]}, {"metric": {"priority": "best_effort"}, "value": [1797093921.535, "0"]}, {"metric": {"priority": "degraded"}, "value": [1797093921.535, "0"]}, {"metric": {"priority": "critical"}, "value": [1797093921.535, "0"]}], "resultType": "vector"}, "status": "success"}

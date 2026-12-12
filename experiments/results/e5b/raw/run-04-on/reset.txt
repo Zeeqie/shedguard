@@ -1,0 +1,13 @@
+condition: on
+values_file: charts/shop/values-on.yaml sha256:c29507181040e23938a3f291ca385ad252512127d8295ae3fc9c73fa01f0b54a
+hpa: enabled
+t_start: 1797094008.288937250
+t_uninstalled: 1797094010.375093626
+t_installed: 1797094019.027771171
+pod: shop-6778b885cd-8srdz
+t_ready: 1797094020.203084505
+idle_sample: 1797094030.325953844 window_usec 95361 window_wall_usec 10054671 avg_m 9
+t_idle: 1797094030.428807219
+shed_total: 0
+t_done: 1797094030.668507552
+reset: OK

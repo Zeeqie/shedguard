@@ -8,7 +8,7 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 
 ## D2 — Pod CPU request = limit = 250m
 
-**250m over 500m/1000m** because this laptop has to reach 6× the load of one replica. In the spike, one pod saturated at about 20–21 req/s (work_ms=10), so 6× is about 90 req/s, which host k6 produces with ≤7.2% of one core. **request = limit over request < limit** because with no burst headroom "100% of request" is a hard ceiling, CPU utilisation means one thing, and the HPA and the shedding policy read the same number. The catch: CFS throttling (97–100% of periods throttled once saturated) makes overload very sharp. That's acceptable because overload is what we're studying.
+**250m over 500m/1000m** because this laptop has to reach 6× the HPA-target load of one replica. In the spike (work_ms=10), one pod reached the 70% HPA target at 15.0 req/s (1×, D4) and saturated at about 20–21 req/s. So 6× = 6 × 15.0 = 90 req/s total. 6× is relative to the HPA target, not to saturation (6 × saturation would be about 120–126 req/s). The highest level tested was 60 req/s, which host k6 drove with ≤7.2% of one core. 90 req/s itself wasn't tested in the spike. **request = limit over request < limit** because with no burst headroom "100% of request" is a hard ceiling, CPU utilisation means one thing, and the HPA and the shedding policy read the same number. The catch: CFS throttling (97–100% of periods throttled once saturated) makes overload very sharp. That's acceptable because overload is what we're studying.
 
 ## D3 — HPA target 70% of request (175m)
 

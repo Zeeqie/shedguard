@@ -1,0 +1,8 @@
+analysis_sha: d753e862f2b73ed46f5d4890712c80ac453a0b7066bb35b6dd2e6d3aa3603873
+
+| Run | Stored verdict | Recomputed verdict | ⚠ recomputed | Previous run's pod (series dropped per pod-filtered export) | Stale contribution (unfiltered → filtered) |
+|---|---|---|---|---|---|
+| smoke/run-01-on | VALID | INVALID (dropped_iterations{scenario:...} missing from k6 summary: measure_checkout, measure_search, measure_recommendations, measure_analytics) | none | shop-68f6dd7bb6-jzb2q (cpu_utilization 1, requests_total 15, restarts 1, shed_total 4) | none |
+| smoke/run-02-on | VALID | VALID | none | shop-6778b885cd-h826b (cpu_utilization 1, requests_total 15, restarts 1, shed_total 4) | none |
+| e5b/run-01-on | VALID | VALID | none | shop-6778b885cd-blxvq (cpu_utilization 1, requests_total 15, restarts 1, shed_total 4) | none |
+| e5b/run-02-on | INVALID (shed_total 5 > 0 at t = 60 s) | VALID | none | shop-6778b885cd-pc7fq (cpu_utilization 1, requests_total 15, restarts 1, shed_total 4) | shed_at_60 5 → 0 (Δ 5); shed_whole_run 23 → 18 (Δ 5) |

@@ -1,0 +1,10 @@
+## 2026-12-12T06:39:51Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-shedcost-90-2-ww2x8" not found
+## 2026-12-12T06:40:06Z
+k6-shedcost-90-2-ww2x8   162m   140Mi   
+## 2026-12-12T06:40:21Z
+k6-shedcost-90-2-ww2x8   162m   148Mi   
+## 2026-12-12T06:40:37Z
+k6-shedcost-90-2-ww2x8   147m   172Mi   
+## 2026-12-12T06:40:52Z
+k6-shedcost-90-2-ww2x8   144m   164Mi   

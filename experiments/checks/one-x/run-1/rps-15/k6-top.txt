@@ -1,0 +1,10 @@
+## 2026-12-12T06:45:24Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-onex-1-15-5kt7j" not found
+## 2026-12-12T06:45:39Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-onex-1-15-5kt7j" not found
+## 2026-12-12T06:45:54Z
+k6-onex-1-15-5kt7j   28m   37Mi   
+## 2026-12-12T06:46:09Z
+k6-onex-1-15-5kt7j   26m   41Mi   
+## 2026-12-12T06:46:25Z
+k6-onex-1-15-5kt7j   25m   41Mi   

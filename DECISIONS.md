@@ -33,7 +33,20 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 
 ## D6 — Monitoring: trimmed kube-prometheus-stack (chart 96.2.1)
 
-**kube-prometheus-stack with trimmed values over plain Prometheus + Grafana manifests, or the full stack**, because the Operator gives a real `ServiceMonitor` workflow (the brief's chart ships one) and keeps upgrades to `helm upgrade`. The full stack, with Alertmanager, node-exporter, about 100 default rules and about 30 dashboards, doesn't fit a 6 GB VM next to the experiments. We keep Operator, Prometheus, Grafana and kube-state-metrics (needed for E3 replica-ready timestamps). We disable Alertmanager, node-exporter, default rules and default dashboards, and set memory requests/limits on every component (`spike/monitoring/values-trimmed.yaml`). `serviceMonitorSelectorNilUsesHelmValues: false` lets our own ServiceMonitor be picked up without the release label. The SLO alert will be a Prometheus rule viewed in the Prometheus/Grafana UI (no Alertmanager routing). **Real RAM use: NOT YET MEASURED.** It didn't fit the Day-0 time box, so it moves to Day 1 before the chart is written, and it gets recorded here.
+**kube-prometheus-stack with trimmed values over plain Prometheus + Grafana manifests, or the full stack**, because the Operator gives a real `ServiceMonitor` workflow (the brief's chart ships one) and keeps upgrades to `helm upgrade`. The full stack, with Alertmanager, node-exporter, about 100 default rules and about 30 dashboards, doesn't fit a 6 GB VM next to the experiments. We keep Operator, Prometheus, Grafana and kube-state-metrics (needed for E3 replica-ready timestamps). We disable Alertmanager, node-exporter, default rules and default dashboards, and set memory requests/limits on every component (`monitoring/kube-prometheus-stack-values.yaml`, moved from `spike/monitoring/` on Day 1). `serviceMonitorSelectorNilUsesHelmValues: false` lets our own ServiceMonitor be picked up without the release label. The SLO alert will be a Prometheus rule viewed in the Prometheus/Grafana UI (no Alertmanager routing). **Real RAM use (Day 1, measured):** `kubectl top pods -n monitoring`, 3 samples 30 s apart after a 120 s settle with no restarts (`experiments/checks/monitoring-ram/`, shop installed and idle):
+
+| Pod | sample 1 / 2 / 3 | limit |
+|---|---|---|
+| Grafana (pod) | 467 / 467 / 460 Mi | per container |
+| — `grafana` container | 312 / 312 / 305 Mi | 512Mi |
+| — 2 sidecars (`grafana-sc-*`) | 77 + 77 Mi each sample | none set |
+| Prometheus | 360 / 362 / 363 Mi | 768Mi |
+| Operator | 63 / 61 / 62 Mi | 128Mi |
+| kube-state-metrics | 47 / 48 / 48 Mi | 64Mi |
+
+`kubectl top nodes` after the samples: 2596Mi (43%) for the whole node. **Grafana's limit was raised from 256Mi to 512Mi** after it was OOMKilled on startup (INC-5); the 256Mi value had never been exercised. kube-state-metrics runs at 73–75% of its limit, so it's the next one to watch.
+
+**Limits changed after this measurement (Day 1):** Grafana sidecars get request 96Mi / limit 128Mi (they had none, at 77Mi used) and kube-state-metrics' limit goes 64Mi → 128Mi, so no limited monitoring container runs close to its OOM ceiling. **One exception:** Prometheus's `config-reloader` sidecar still has no memory limit (36Mi in use, `settle-after-limits.txt`); it's left at the chart default. Usage is unchanged, so the table above stands; 0 restarts after the change (`experiments/checks/monitoring-ram/settle-after-limits.txt`).
 
 ## D7 — EKS (E7) go/no-go: CONDITIONAL GO
 
@@ -57,3 +70,17 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 **Node type, open:** t3.medium (x86, $0.0528/h) or t4g.medium (Arm, $0.0424/h).
 - **t3 burst noise:** t3 runs at a 20% per-vCPU baseline and bursts on credits. In the default unlimited mode, bursting costs $0.05/vCPU-h (counted in the worst case). Either way, CPU behaviour depends on credit state, which adds noise to a CPU-threshold experiment, and this goes in the E7 results.
 - **Architecture:** the local app image is linux/arm64 (built on Apple M1, see the build provenance in `spike/fingerprint.txt`). t4g runs it unchanged. t3 needs an amd64 or multi-arch build.
+
+## D8 — Raw data: k6 summary JSON and Prometheus exports committed; JSON-lines kept local (2026-12-12)
+
+**Committed per run (E1–E4):** the k6 summary JSON (about 9 KB) and the Prometheus range exports, under `experiments/results/<exp>/raw/`. **Kept local:** the k6 JSON-lines output (`--out json`, gzip). Its sha256 and byte size go in the run's results file.
+
+| | Commit JSON-lines | Keep local + sha256 (chosen) |
+|---|---|---|
+| Size | 4.5 MB gzip per 6× run, about 90 MB for E1–E4 (`checks/k6-capacity*/k6-json-size.txt`) | about 9 KB summary per run, plus the exports |
+| Every reported number regenerates from the repo | yes | yes: every metric source in PLAN.md is a k6 summary field (the secondary window too, after A6) or a PromQL export |
+| Per-request re-analysis by a reader | yes | no. Only from the local copy, which the sha256 lets anyone check if it is shared later |
+| Repo clone and CI | heavier on every clone | unchanged |
+
+**Why:** after A6, no PLAN metric needs per-request data, so committing it would add about 90 MB for re-analysis nobody has asked for. Git LFS would add a dependency and a quota to a public repo. **Cost:** a reader can't re-cut the latency data into a new window from the repo alone. **Exception:** the two k6 capacity checks already committed their gzip (`checks/k6-capacity/`, `checks/k6-capacity-a6/`); they stay as they are, and nothing is rewritten.
+

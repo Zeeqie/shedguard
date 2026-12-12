@@ -12,11 +12,18 @@ grafana:
   defaultDashboardsEnabled: false
   resources:
     requests: {cpu: 50m, memory: 128Mi}
-    limits: {memory: 256Mi}
+    # 256Mi (spike value) was OOMKilled on startup with Grafana 13.4.0 (INC-5).
+    limits: {memory: 512Mi}
+  # Dashboard/datasource sidecars: no limits by default; measured 77Mi each (D6).
+  sidecar:
+    resources:
+      requests: {cpu: 5m, memory: 96Mi}
+      limits: {memory: 128Mi}
 kube-state-metrics:
   resources:
     requests: {cpu: 10m, memory: 32Mi}
-    limits: {memory: 64Mi}
+    # 64Mi ran at 73-75% (47-48Mi measured, D6): too little headroom.
+    limits: {memory: 128Mi}
 prometheusOperator:
   resources:
     requests: {cpu: 20m, memory: 64Mi}

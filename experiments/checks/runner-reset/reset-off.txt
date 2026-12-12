@@ -1,0 +1,22 @@
+condition: off
+values_file: charts/shop/values-off.yaml sha256:273f9af1d5b9e304382d5b1acaafdfc172f8fcc769af6aeee59aa2f11b8d1866
+hpa: enabled
+t_start: 1797056546.654353009
+t_uninstalled: 1797056546.825717926
+t_installed: 1797056554.656822554
+pod: shop-68f6dd7bb6-s8rjd
+t_ready: 1797056555.868495222
+idle_sample: 1797056556.933934805 delta_usec 8932
+idle_sample: 1797056557.938047542 delta_usec 18734
+idle_sample: 1797056558.946004167 delta_usec 4712
+idle_sample: 1797056559.954748668 delta_usec 13930
+idle_sample: 1797056560.966259376 delta_usec 6020
+idle_sample: 1797056561.971602252 delta_usec 8890
+idle_sample: 1797056562.978241127 delta_usec 8686
+idle_sample: 1797056563.984679211 delta_usec 6171
+idle_sample: 1797056564.991146795 delta_usec 16087
+idle_sample: 1797056565.994676920 delta_usec 7901
+t_idle: 1797056566.110630212
+shed_total: 0
+t_done: 1797056566.369741671
+reset: OK

@@ -1,0 +1,4 @@
+# Condition ON-LOW (E4 ablation): every band 0.20 lower (BULK sheds above u = 0.50).
+shedding:
+  enabled: true
+  bandOffset: "-0.20"

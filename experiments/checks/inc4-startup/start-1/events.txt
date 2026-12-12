@@ -1,0 +1,6 @@
+FIRST                  LAST                   COUNT    REASON      MESSAGE
+<nil>                  <nil>                  <none>   Scheduled   Successfully assigned shop/shop-6778b885cd-dt2js to k3d-shedguard-server-0
+2026-12-12T05:57:34Z   2026-12-12T05:57:34Z   1        Pulled      Container image "shedguard:dev" already present on machine and can be accessed by the pod
+2026-12-12T05:57:34Z   2026-12-12T05:57:34Z   1        Created     Container created
+2026-12-12T05:57:34Z   2026-12-12T05:57:34Z   1        Started     Container started
+2026-12-12T05:57:34Z   2026-12-12T05:57:35Z   2        Unhealthy   Readiness probe failed: Get "http://10.42.0.16:8000/readyz": dial tcp 10.42.0.16:8000: connect: connection refused

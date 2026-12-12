@@ -1,0 +1,2 @@
+settle: all monitoring pods Ready, then 120 s; container restarts before=0 after=0
+settled: yes

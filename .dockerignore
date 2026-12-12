@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!shedguard/
+shedguard/**/__pycache__

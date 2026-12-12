@@ -1,0 +1,9 @@
+NAMESPACE     NAME                                                  READY   STATUS    RESTARTS   AGE     IP           NODE                     NOMINATED NODE   READINESS GATES
+kube-system   coredns-8db54c48d-9fd2p                               1/1     Running   0          7m55s   10.42.0.4    k3d-shedguard-server-0   <none>           <none>
+kube-system   local-path-provisioner-5d9d9885bc-fsf68               1/1     Running   0          7m55s   10.42.0.2    k3d-shedguard-server-0   <none>           <none>
+kube-system   metrics-server-786d997795-cxgfw                       1/1     Running   0          7m55s   10.42.0.3    k3d-shedguard-server-0   <none>           <none>
+monitoring    kps-grafana-7789f5f9f-gx7mw                           3/3     Running   0          3m51s   10.42.0.12   k3d-shedguard-server-0   <none>           <none>
+monitoring    kps-kube-prometheus-stack-operator-7846844bbd-sd2lf   1/1     Running   0          6m36s   10.42.0.6    k3d-shedguard-server-0   <none>           <none>
+monitoring    kps-kube-state-metrics-76849b67b6-7k95l               1/1     Running   0          6m36s   10.42.0.7    k3d-shedguard-server-0   <none>           <none>
+monitoring    prometheus-kps-kube-prometheus-stack-prometheus-0     2/2     Running   0          6m25s   10.42.0.9    k3d-shedguard-server-0   <none>           <none>
+shop          shop-6778b885cd-xrqfj                                 1/1     Running   0          3m5s    10.42.0.14   k3d-shedguard-server-0   <none>           <none>

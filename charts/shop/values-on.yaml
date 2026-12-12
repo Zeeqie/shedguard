@@ -1,0 +1,4 @@
+# Condition ON (E1-E4, E5b, E5-info): pre-registered bands 0.70/0.80/0.90/0.97.
+shedding:
+  enabled: true
+  bandOffset: "0"

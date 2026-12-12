@@ -1,0 +1,17 @@
+<nil>                  <none>   Scheduled           kps-grafana-7985c746b8-vhj6w                          Successfully assigned monitoring/kps-grafana-7985c746b8-vhj6w to k3d-shedguard-server-0
+2026-12-12T05:49:35Z   1        SuccessfulCreate    kps-grafana-7985c746b8                                Created pod: kps-grafana-7985c746b8-vhj6w
+2026-12-12T05:49:35Z   1        ScalingReplicaSet   kps-grafana                                           Scaled up replica set kps-grafana-7985c746b8 from 0 to 1
+2026-12-12T05:49:35Z   1        Pulling             kps-grafana-7985c746b8-vhj6w                          Pulling image "quay.io/kiwigrid/k8s-sidecar:2.14.3"
+2026-12-12T05:49:51Z   1        Created             kps-grafana-7985c746b8-vhj6w                          Container created
+2026-12-12T05:49:51Z   1        Started             kps-grafana-7985c746b8-vhj6w                          Container started
+2026-12-12T05:49:51Z   1        Pulling             kps-grafana-7985c746b8-vhj6w                          Pulling image "docker.io/grafana/grafana:13.4.0-distroless"
+2026-12-12T05:49:51Z   1        Pulled              kps-grafana-7985c746b8-vhj6w                          Successfully pulled image "quay.io/kiwigrid/k8s-sidecar:2.14.3" in 15.466s (15.466s including waiting). Image size: 27222917 bytes.
+2026-12-12T05:49:51Z   1        Created             kps-grafana-7985c746b8-vhj6w                          Container created
+2026-12-12T05:49:51Z   1        Pulled              kps-grafana-7985c746b8-vhj6w                          Container image "quay.io/kiwigrid/k8s-sidecar:2.14.3" already present on machine and can be accessed by the pod
+2026-12-12T05:49:51Z   1        Started             kps-grafana-7985c746b8-vhj6w                          Container started
+2026-12-12T05:50:46Z   1        Pulled              kps-grafana-7985c746b8-vhj6w                          Successfully pulled image "docker.io/grafana/grafana:13.4.0-distroless" in 55.434s (55.434s including waiting). Image size: 465806869 bytes.
+2026-12-12T05:51:15Z   5        BackOff             kps-grafana-7985c746b8-vhj6w                          Back-off restarting failed container grafana in pod kps-grafana-7985c746b8-vhj6w_monitoring(5651042a-011c-44fd-b595-090d9dac3d0b)
+2026-12-12T05:51:33Z   3        Pulled              kps-grafana-7985c746b8-vhj6w                          Container image "docker.io/grafana/grafana:13.4.0-distroless" already present on machine and can be accessed by the pod
+2026-12-12T05:51:33Z   4        Created             kps-grafana-7985c746b8-vhj6w                          Container created
+2026-12-12T05:51:34Z   4        Started             kps-grafana-7985c746b8-vhj6w                          Container started
+2026-12-12T05:51:36Z   7        Unhealthy           kps-grafana-7985c746b8-vhj6w                          Readiness probe failed: Get "http://10.42.0.8:3000/api/health": dial tcp 10.42.0.8:3000: connect: connection refused

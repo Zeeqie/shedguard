@@ -1,0 +1,6 @@
+# CHECK ONLY (experiments/checks/shed-cost), never a PLAN.md condition.
+# Offset -1.0 puts every band edge below 0 (-0.30/-0.20/-0.10/-0.03), so every priority is
+# shed at any u, including u = 0 while the CPU window warms up.
+shedding:
+  enabled: true
+  bandOffset: "-1.0"

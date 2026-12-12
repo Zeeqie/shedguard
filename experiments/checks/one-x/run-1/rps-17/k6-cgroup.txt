@@ -1,0 +1,15 @@
+1797058024.743291179 usage_usec 177621 nr_periods 11 nr_throttled 2 throttled_usec 185191  memory_current 31137792 memory_peak 31137792
+1797058029.748445834 usage_usec 694190 nr_periods 61 nr_throttled 8 throttled_usec 918972  memory_current 39452672 memory_peak 39452672
+1797058034.751972586 usage_usec 1274537 nr_periods 111 nr_throttled 16 throttled_usec 1471903  memory_current 41799680 memory_peak 42110976
+1797058039.756243214 usage_usec 1397367 nr_periods 160 nr_throttled 16 throttled_usec 1471903  memory_current 42094592 memory_peak 42573824
+1797058044.761414841 usage_usec 1507576 nr_periods 210 nr_throttled 16 throttled_usec 1471903  memory_current 46043136 memory_peak 46063616
+1797058049.766892052 usage_usec 1642469 nr_periods 260 nr_throttled 16 throttled_usec 1471903  memory_current 46755840 memory_peak 47570944
+1797058054.770274263 usage_usec 1742012 nr_periods 310 nr_throttled 16 throttled_usec 1471903  memory_current 46891008 memory_peak 47570944
+1797058059.775055459 usage_usec 1853772 nr_periods 360 nr_throttled 16 throttled_usec 1471903  memory_current 46854144 memory_peak 47570944
+1797058064.779271295 usage_usec 1998851 nr_periods 410 nr_throttled 16 throttled_usec 1471903  memory_current 47251456 memory_peak 47747072
+1797058069.784182922 usage_usec 2111675 nr_periods 459 nr_throttled 16 throttled_usec 1471903  memory_current 47165440 memory_peak 47747072
+1797058074.788308591 usage_usec 2221202 nr_periods 509 nr_throttled 16 throttled_usec 1471903  memory_current 47194112 memory_peak 47747072
+1797058079.794838219 usage_usec 2362772 nr_periods 559 nr_throttled 16 throttled_usec 1471903  memory_current 47198208 memory_peak 47955968
+1797058084.799653221 usage_usec 2479532 nr_periods 609 nr_throttled 16 throttled_usec 1471903  memory_current 47161344 memory_peak 47955968
+1797058089.806352251 usage_usec 2598346 nr_periods 659 nr_throttled 16 throttled_usec 1471903  memory_current 47099904 memory_peak 47955968
+1797058094.811850711 usage_usec 2744579 nr_periods 707 nr_throttled 16 throttled_usec 1471903  memory_current 315392 memory_peak 47955968

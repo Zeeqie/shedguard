@@ -1,0 +1,18 @@
+## 2026-12-12T07:02:19Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-cputools-30-m2wvg" not found
+## 2026-12-12T07:02:34Z
+k6-cputools-30-m2wvg   34m   50Mi   
+## 2026-12-12T07:02:49Z
+k6-cputools-30-m2wvg   23m   50Mi   
+## 2026-12-12T07:03:04Z
+k6-cputools-30-m2wvg   28m   60Mi   
+## 2026-12-12T07:03:19Z
+k6-cputools-30-m2wvg   27m   62Mi   
+## 2026-12-12T07:03:34Z
+k6-cputools-30-m2wvg   28m   65Mi   
+## 2026-12-12T07:03:49Z
+k6-cputools-30-m2wvg   30m   66Mi   
+## 2026-12-12T07:04:05Z
+k6-cputools-30-m2wvg   27m   69Mi   
+## 2026-12-12T07:04:20Z
+k6-cputools-30-m2wvg   27m   69Mi   

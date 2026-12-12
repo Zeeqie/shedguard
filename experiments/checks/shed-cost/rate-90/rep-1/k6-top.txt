@@ -1,0 +1,10 @@
+## 2026-12-12T06:38:11Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-shedcost-90-1-drbfr" not found
+## 2026-12-12T06:38:26Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-shedcost-90-1-drbfr" not found
+## 2026-12-12T06:38:41Z
+k6-shedcost-90-1-drbfr   170m   129Mi   
+## 2026-12-12T06:38:57Z
+k6-shedcost-90-1-drbfr   148m   147Mi   
+## 2026-12-12T06:39:12Z
+k6-shedcost-90-1-drbfr   151m   165Mi   

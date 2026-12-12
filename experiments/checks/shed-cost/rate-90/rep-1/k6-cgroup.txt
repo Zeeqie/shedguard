@@ -1,0 +1,15 @@
+1797057491.747671585 usage_usec 438468 nr_periods 11 nr_throttled 8 throttled_usec 554990  memory_current 80900096 memory_peak 81162240
+1797057496.751672379 usage_usec 1162402 nr_periods 61 nr_throttled 9 throttled_usec 617453  memory_current 117415936 memory_peak 117415936
+1797057501.756051465 usage_usec 1858581 nr_periods 111 nr_throttled 9 throttled_usec 617453  memory_current 135020544 memory_peak 135020544
+1797057506.761519884 usage_usec 2682490 nr_periods 161 nr_throttled 13 throttled_usec 899466  memory_current 152170496 memory_peak 152170496
+1797057511.766590803 usage_usec 3375836 nr_periods 211 nr_throttled 13 throttled_usec 899466  memory_current 153378816 memory_peak 153407488
+1797057516.774773930 usage_usec 4063346 nr_periods 261 nr_throttled 13 throttled_usec 899466  memory_current 154443776 memory_peak 154804224
+1797057521.781624960 usage_usec 4762124 nr_periods 311 nr_throttled 13 throttled_usec 899466  memory_current 158519296 memory_peak 158527488
+1797057526.787191296 usage_usec 5578668 nr_periods 361 nr_throttled 18 throttled_usec 1084350  memory_current 173527040 memory_peak 174227456
+1797057531.792112506 usage_usec 6333868 nr_periods 411 nr_throttled 18 throttled_usec 1084350  memory_current 173379584 memory_peak 174272512
+1797057536.798503551 usage_usec 7007199 nr_periods 461 nr_throttled 18 throttled_usec 1084350  memory_current 173559808 memory_peak 174399488
+1797057541.806203803 usage_usec 7646772 nr_periods 511 nr_throttled 18 throttled_usec 1084350  memory_current 173850624 memory_peak 174399488
+1797057546.813114764 usage_usec 8458124 nr_periods 561 nr_throttled 23 throttled_usec 1341519  memory_current 174059520 memory_peak 174583808
+1797057551.820971960 usage_usec 9143115 nr_periods 611 nr_throttled 23 throttled_usec 1341519  memory_current 173862912 memory_peak 174637056
+1797057556.828497379 usage_usec 9849262 nr_periods 661 nr_throttled 23 throttled_usec 1341519  memory_current 174145536 memory_peak 174637056
+1797057561.833245298 usage_usec 10563894 nr_periods 711 nr_throttled 23 throttled_usec 1341519  memory_current 173854720 memory_peak 174637056

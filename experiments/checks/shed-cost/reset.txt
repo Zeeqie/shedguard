@@ -1,0 +1,22 @@
+condition: check:shedall
+values_file: charts/shop/check-values/shedall.yaml sha256:af72f9377932e01e2d85e79f24767368c440323295d10b465765e64da0fafb52
+hpa: disabled
+t_start: 1797056683.344190711
+t_uninstalled: 1797056685.019160212
+t_installed: 1797056693.725486507
+pod: shop-777b678d-jt5p4
+t_ready: 1797056694.889579800
+idle_sample: 1797056695.975978634 delta_usec 20079
+idle_sample: 1797056696.983263467 delta_usec 14154
+idle_sample: 1797056697.991334718 delta_usec 12031
+idle_sample: 1797056698.997422052 delta_usec 5106
+idle_sample: 1797056700.009819302 delta_usec 7280
+idle_sample: 1797056701.014999719 delta_usec 9892
+idle_sample: 1797056702.019021511 delta_usec 15431
+idle_sample: 1797056703.022567720 delta_usec 12112
+idle_sample: 1797056704.028333637 delta_usec 4969
+idle_sample: 1797056705.034287638 delta_usec 7669
+t_idle: 1797056705.164749555
+shed_total: 0
+t_done: 1797056705.440078221
+reset: OK

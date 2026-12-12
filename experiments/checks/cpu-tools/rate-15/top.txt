@@ -1,0 +1,23 @@
+## 2026-12-12T06:59:14Z
+## 2026-12-12T06:59:29Z
+shop-68f6dd7bb6-nnvcf   app   11m   34Mi   
+## 2026-12-12T06:59:44Z
+shop-68f6dd7bb6-nnvcf   app   146m   36Mi   
+## 2026-12-12T06:59:59Z
+shop-68f6dd7bb6-nnvcf   app   177m   36Mi   
+## 2026-12-12T07:00:14Z
+shop-68f6dd7bb6-nnvcf   app   176m   36Mi   
+## 2026-12-12T07:00:29Z
+shop-68f6dd7bb6-nnvcf   app   178m   36Mi   
+## 2026-12-12T07:00:45Z
+shop-68f6dd7bb6-nnvcf   app   177m   36Mi   
+## 2026-12-12T07:01:00Z
+shop-68f6dd7bb6-nnvcf   app   177m   36Mi   
+## 2026-12-12T07:01:15Z
+shop-68f6dd7bb6-nnvcf   app   176m   36Mi   
+## 2026-12-12T07:01:30Z
+shop-68f6dd7bb6-nnvcf   app   177m   36Mi   
+## 2026-12-12T07:01:45Z
+shop-68f6dd7bb6-nnvcf   app   166m   35Mi   
+## 2026-12-12T07:02:00Z
+shop-68f6dd7bb6-nnvcf   app   10m   35Mi   

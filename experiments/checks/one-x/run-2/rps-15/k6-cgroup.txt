@@ -1,0 +1,15 @@
+1797058224.737412674 usage_usec 160030 nr_periods 9 nr_throttled 2 throttled_usec 125363  memory_current 26537984 memory_peak 27824128
+1797058229.740951177 usage_usec 274581 nr_periods 59 nr_throttled 2 throttled_usec 125363  memory_current 31813632 memory_peak 31834112
+1797058234.743634679 usage_usec 436678 nr_periods 109 nr_throttled 2 throttled_usec 125363  memory_current 34459648 memory_peak 35192832
+1797058239.747868459 usage_usec 565340 nr_periods 159 nr_throttled 2 throttled_usec 125363  memory_current 35966976 memory_peak 35966976
+1797058244.751756628 usage_usec 697935 nr_periods 209 nr_throttled 2 throttled_usec 125363  memory_current 37376000 memory_peak 37376000
+1797058249.758452422 usage_usec 866753 nr_periods 259 nr_throttled 3 throttled_usec 183190  memory_current 41132032 memory_peak 42344448
+1797058254.761299883 usage_usec 984166 nr_periods 309 nr_throttled 3 throttled_usec 183190  memory_current 41213952 memory_peak 42344448
+1797058259.765839302 usage_usec 1121307 nr_periods 359 nr_throttled 3 throttled_usec 183190  memory_current 42008576 memory_peak 42344448
+1797058264.769314138 usage_usec 1289513 nr_periods 410 nr_throttled 3 throttled_usec 183190  memory_current 42287104 memory_peak 42852352
+1797058269.772161751 usage_usec 1434464 nr_periods 460 nr_throttled 3 throttled_usec 183190  memory_current 42446848 memory_peak 43081728
+1797058274.775648461 usage_usec 1557457 nr_periods 510 nr_throttled 3 throttled_usec 183190  memory_current 41984000 memory_peak 43134976
+1797058279.784229714 usage_usec 1741719 nr_periods 559 nr_throttled 4 throttled_usec 263646  memory_current 42721280 memory_peak 43134976
+1797058284.792710008 usage_usec 1865677 nr_periods 608 nr_throttled 4 throttled_usec 263646  memory_current 42258432 memory_peak 43134976
+1797058289.795953552 usage_usec 2005770 nr_periods 658 nr_throttled 4 throttled_usec 263646  memory_current 42569728 memory_peak 43134976
+1797058294.799559763 usage_usec 2186771 nr_periods 707 nr_throttled 4 throttled_usec 263646  memory_current 282624 memory_peak 43134976

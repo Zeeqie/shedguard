@@ -1,0 +1,10 @@
+## 2026-12-12T06:31:30Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-shedcost-20-3-s5fkw" not found
+## 2026-12-12T06:31:45Z
+Error from server (NotFound): podmetrics.metrics.k8s.io "shop/k6-shedcost-20-3-s5fkw" not found
+## 2026-12-12T06:32:01Z
+k6-shedcost-20-3-s5fkw   58m   43Mi   
+## 2026-12-12T06:32:16Z
+k6-shedcost-20-3-s5fkw   48m   46Mi   
+## 2026-12-12T06:32:31Z
+k6-shedcost-20-3-s5fkw   54m   47Mi   

@@ -1,0 +1,111 @@
+{
+ "a4": {
+  "live_job": {
+   "limits": {
+    "cpu": "500m",
+    "memory": "896Mi"
+   },
+   "requests": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   }
+  },
+  "live_pod": {
+   "limits": {
+    "cpu": "500m",
+    "memory": "896Mi"
+   },
+   "requests": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   }
+  },
+  "qos_class": "Burstable",
+  "rendered": {
+   "limits": {
+    "cpu": "500m",
+    "memory": "896Mi"
+   },
+   "requests": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   }
+  }
+ },
+ "clock_end": {
+  "offset_s": 0.012074470520019531,
+  "rtt_s": 0.04065203666687012
+ },
+ "clock_offset_vm_minus_host_s": 0.0140610933303833,
+ "clock_start": {
+  "offset_s": 0.01604771614074707,
+  "rtt_s": 0.047551870346069336
+ },
+ "condition": "on",
+ "cooldown_s": 60,
+ "exp": "smoke",
+ "git_dirty_paths": [
+  "M  .gitignore",
+  "M  DECISIONS.md",
+  "MM experiments/PLAN.md",
+  "AM experiments/analysis.py",
+  "A  experiments/checks/k6-dropped-tags/drop.js",
+  "A  experiments/checks/k6-dropped-tags/output.txt",
+  "AM experiments/summarise.py",
+  "M  k6/mix.js",
+  "M  scripts/fingerprint.sh",
+  "M  scripts/reset-condition.sh",
+  "A  scripts/run-experiment.sh",
+  "AM scripts/run_experiment.py",
+  "A  tests/fixtures_runs.py",
+  "A  tests/test_runner_guards.py",
+  "AM tests/test_summarise.py"
+ ],
+ "grafana": {
+  "pods": [],
+  "spec_replicas": 0,
+  "status_replicas": 0
+ },
+ "grafana_end": {
+  "pods": [],
+  "spec_replicas": 0,
+  "status_replicas": 0
+ },
+ "k6_args": [
+  "run",
+  "-q",
+  "--out",
+  "json=/out/k6-smoke-02-on.json.gz",
+  "-e",
+  "LEVEL=0.5",
+  "-e",
+  "MEASURE_DURATION=70s",
+  "/scripts/mix.js"
+ ],
+ "k6_exit_code": 0,
+ "k6_image": "grafana/k6:2.3.0@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8",
+ "k6_image_id": "docker.io/grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8",
+ "k6_job": "k6-smoke-02-on",
+ "k6_terminated": {
+  "containerID": "containerd://0e9e5bc014fbf8b229ccadd8aad71eddaba355227309a0ddfbd416fa47fa1688",
+  "exitCode": 0,
+  "finishedAt": "2026-12-12T15:04:16Z",
+  "reason": "Completed",
+  "startedAt": "2026-12-12T15:02:05Z"
+ },
+ "level": "0.5",
+ "measure_s": 70,
+ "mix_js_committed": false,
+ "mix_js_sha256": "51e681f106d2bf2080adc46ec3e89089df0c20a754410fe6797ff0dfbe4b0a6c",
+ "run_index": 2,
+ "smoke": true,
+ "status": "complete",
+ "t0_alt_vm": 1797087725.9482965,
+ "t0_check_s": 0.11870765686035156,
+ "t0_source": "k6 JSON-lines: earliest request start",
+ "t0_vm": 1797087726.0670042,
+ "t_end_vm": 1797087929.6109538,
+ "values_file": "charts/shop/values-on.yaml",
+ "values_sha256": "c29507181040e23938a3f291ca385ad252512127d8295ae3fc9c73fa01f0b54a",
+ "warmup_s": 60
+}

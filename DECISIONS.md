@@ -70,3 +70,17 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 **Node type, open:** t3.medium (x86, $0.0528/h) or t4g.medium (Arm, $0.0424/h).
 - **t3 burst noise:** t3 runs at a 20% per-vCPU baseline and bursts on credits. In the default unlimited mode, bursting costs $0.05/vCPU-h (counted in the worst case). Either way, CPU behaviour depends on credit state, which adds noise to a CPU-threshold experiment, and this goes in the E7 results.
 - **Architecture:** the local app image is linux/arm64 (built on Apple M1, see the build provenance in `spike/fingerprint.txt`). t4g runs it unchanged. t3 needs an amd64 or multi-arch build.
+
+## D8 — Raw data: k6 summary JSON and Prometheus exports committed; JSON-lines kept local (2026-12-12)
+
+**Committed per run (E1–E4):** the k6 summary JSON (about 9 KB) and the Prometheus range exports, under `experiments/results/<exp>/raw/`. **Kept local:** the k6 JSON-lines output (`--out json`, gzip). Its sha256 and byte size go in the run's results file.
+
+| | Commit JSON-lines | Keep local + sha256 (chosen) |
+|---|---|---|
+| Size | 4.5 MB gzip per 6× run, about 90 MB for E1–E4 (`checks/k6-capacity*/k6-json-size.txt`) | about 9 KB summary per run, plus the exports |
+| Every reported number regenerates from the repo | yes | yes: every metric source in PLAN.md is a k6 summary field (the secondary window too, after A6) or a PromQL export |
+| Per-request re-analysis by a reader | yes | no. Only from the local copy, which the sha256 lets anyone check if it is shared later |
+| Repo clone and CI | heavier on every clone | unchanged |
+
+**Why:** after A6, no PLAN metric needs per-request data, so committing it would add about 90 MB for re-analysis nobody has asked for. Git LFS would add a dependency and a quota to a public repo. **Cost:** a reader can't re-cut the latency data into a new window from the repo alone. **Exception:** the two k6 capacity checks already committed their gzip (`checks/k6-capacity/`, `checks/k6-capacity-a6/`); they stay as they are, and nothing is rewritten.
+

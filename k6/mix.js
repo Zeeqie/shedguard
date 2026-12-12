@@ -102,6 +102,12 @@ for (const route of Object.keys(BASE_RPM)) {
   thresholds[`http_reqs{route:${t},phase:measure}`] = ['count>=0'];
 }
 
+// Per-scenario dropped_iterations: k6 tags this metric with `scenario` only, not with the
+// scenario's own tags, so dropped_iterations{phase:measure} would always read 0 (PLAN.md A7).
+for (const name of Object.keys(scenarios)) {
+  thresholds[`dropped_iterations{scenario:${name}}`] = ['count>=0'];
+}
+
 export const options = {
   discardResponseBodies: true,
   summaryTrendStats: ['min', 'med', 'avg', 'p(50)', 'p(90)', 'p(95)', 'p(99)', 'max'],

@@ -84,3 +84,19 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 
 **Why:** after A6, no PLAN metric needs per-request data, so committing it would add about 90 MB for re-analysis nobody has asked for. Git LFS would add a dependency and a quota to a public repo. **Cost:** a reader can't re-cut the latency data into a new window from the repo alone. **Exception:** the two k6 capacity checks already committed their gzip (`checks/k6-capacity/`, `checks/k6-capacity-a6/`); they stay as they are, and nothing is rewritten.
 
+
+## D9 — Experiment runner: guards before anything is recorded (2026-12-12)
+
+**One Python runner (`scripts/run_experiment.py`, wrapper `scripts/run-experiment.sh`) that refuses a run before it exists, over a shell script that checks things as it goes,** because a run folder is never deleted (PLAN.md "Reporting rules"). So everything that can disqualify a run has to be checked before its folder is created.
+
+| Choice | Over | Because |
+|---|---|---|
+| Reset output goes to `experiments/local/staging/`; it's moved into `results/` only after the live k6 Job **and** its pod pass A4 | writing into `results/` from the start | a refused attempt isn't a run and must leave nothing in `results/` |
+| k6 Job created with `suspend: true`, read back, then unsuspended | create, then check | no k6 pod (no load) exists until the live spec has been checked against A4 |
+| Git clean check excludes only the experiment's own `raw/` and `SUMMARY.md` (the fingerprint names the exclusion) | whole tree clean | otherwise run 2 is refused because run 1's raw data isn't committed yet. Code, chart, values, k6 script and schedule must still be committed unchanged |
+| `--smoke` may run an uncommitted `k6/mix.js` (like the dirty tree); `run.json` records `mix_js_sha256` and `mix_js_committed` for every run | the same hard guard as experiment runs | a smoke checks the runner itself, often before the script it runs is committed; pre-registered runs still refuse any uncommitted `mix.js` |
+| Run order from a committed `schedule.txt`, one condition per line; a re-run is a new line, committed before it runs | free order | interleaving (PLAN.md) can't drift, and re-runs are visible in history |
+| Verdicts and validity in one pure module (`experiments/analysis.py`) used by both the runner (`validity.json`) and the summariser (recomputes, and stops if a stored `validity.json` differs) | separate logic | one definition of each PLAN rule, unit-tested with synthetic raw folders |
+| Success rates as exact fractions (k6 `passes` / `passes + fails`) | k6's float `rate` | "≥ 99.0%" and "= 100%" are compared exactly |
+| k6 start (t = 0) = the earliest request start in the JSON-lines output; cross-check = container `finishedAt` − `testRunDurationMs` (1 s resolution) | container `startedAt` | k6 spends seconds initialising VUs after the container starts; `vus` points are emitted during that time, so they aren't used |
+| Pods-watch events are host-timestamped and converted to VM clock with the measured offset (best of 3 `docker exec date` round trips, start and end) | kubelet `lastTransitionTime` (1 s, kept as a field) | sub-second receipt times for E3; Prometheus `replicas_ready` (5 s) is reported next to it as a cross-check |

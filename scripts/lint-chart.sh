@@ -6,11 +6,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 KUBE_VERSION="${KUBE_VERSION:-1.35.5}"
-for v in off on on-low; do
-  f="charts/shop/values-$v.yaml"
-  echo "== $f"
-  helm lint charts/shop -f "$f" --strict
-  helm template shop charts/shop -f "$f" --kube-version "$KUBE_VERSION" \
+# PLAN conditions, plus check-only values with the HPA off (how checks pin 1 replica).
+for spec in values-off.yaml values-on.yaml values-on-low.yaml "check-values/shedall.yaml --set hpa.enabled=false" "values-off.yaml --set hpa.enabled=false"; do
+  read -r v extra <<<"$spec"
+  f="charts/shop/$v"
+  echo "== $f ${extra}"
+  # shellcheck disable=SC2086
+  helm lint charts/shop -f "$f" $extra --strict
+  # shellcheck disable=SC2086
+  helm template shop charts/shop -f "$f" $extra --kube-version "$KUBE_VERSION" \
     | kubeconform -strict -summary -output text \
         -kubernetes-version "$KUBE_VERSION" \
         -schema-location default \

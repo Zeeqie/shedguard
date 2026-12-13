@@ -1,0 +1,11 @@
+# E1-E3 + E5a (PLAN.md): 6x load, shedding OFF vs ON, interleaved. Line n = run n.
+off
+on
+off
+on
+off
+on
+off
+on
+off
+on

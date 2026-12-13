@@ -80,6 +80,25 @@ def status(r: A.Run, counted_ids: set[int]) -> str:
     return "valid, counted" if r.index in counted_ids else "valid, extra (not counted)"
 
 
+def hpa_vs_gauge(run_dir: Path) -> dict:
+    """E5-info, descriptive: the HPA's utilisation and the shedder's 1 s gauge in the measure
+    phase. Times: hpa.jsonl is host clock (converted with the run's measured offset), the
+    Prometheus export is VM clock, as in experiments/analysis.py."""
+    meta = A.load_json(run_dir / "run.json")
+    t0 = float(meta["t0_vm"])
+    off = float(meta["clock_offset_vm_minus_host_s"])
+    start, end = t0 + A.WARMUP_S, t0 + A.WARMUP_S + int(meta["measure_s"])
+    hpa = [h for h in A.load_jsonl(run_dir / "hpa.jsonl")
+           if start <= h["t_host"] + off <= end and h["cpu_util_pct"] is not None]
+    pct_ = [h["cpu_util_pct"] for h in hpa]
+    pods = A.run_pods(A.load_jsonl(run_dir / "pods-watch.jsonl"))
+    gauge, _ = A.restrict_to_pods(A.load_json(run_dir / "prom" / "cpu_utilization.json"), pods)
+    u = [float(v) for s in A.prom_series(gauge) for t, v in s["values"] if start <= float(t) <= end]
+    return {"hpa_n": len(pct_), "hpa_med": A.median(pct_), "hpa_max": max(pct_),
+            "desired": sorted({h["desired"] for h in hpa}), "u_n": len(u),
+            "u_med": A.median(u), "u_max": max(u), "u_above": sum(x > 0.70 for x in u) / len(u)}
+
+
 def summarise(exp: str, base: Path = RESULTS) -> str:
     if exp == "e6":
         return summarise_e6(base)
@@ -171,19 +190,42 @@ def summarise(exp: str, base: Path = RESULTS) -> str:
                      f"{mr} | {so} | {st} | {A.yn(use)} |")
         L.append("")
 
-    if exp in ("e5b", "e5info"):
+    if exp in ("e1", "e4", "e5b", "e5info"):
         L.append("## Shed fraction (PLAN shed count / measure-phase requests)")
         L.append("")
         hdr = "| Run | total | " + " | ".join(f"{r} ({A.ROUTE_PRIORITY[r]})" for r in A.ROUTES) + " |"
         L.append(hdr)
         L.append("|---|---|" + "---|" * len(A.ROUTES))
-        for r in counted["on"]:
+        for r in [r for c in conds if c != "off" for r in counted[c]]:
             cells = []
             for route in A.ROUTES:
                 s = r.m["shed_by_priority"].get(A.ROUTE_PRIORITY[route])
                 q = r.m["route_requests"].get(route)
                 cells.append("n/a" if s is None or not q else A.pct(s / q))
             L.append(f"| {r.path} | {A.pct(A.shed_fraction(r))} | " + " | ".join(cells) + " |")
+        L.append("")
+        L.append("Approximate: shed counts come from Prometheus increase() (extrapolated over the "
+                 "window) and requests from k6, so values near 100% can slightly exceed it.")
+        L.append("")
+
+    if exp == "e5info":
+        L.append("## HPA signal vs shedder signal (descriptive; not pre-registered, no verdict)")
+        L.append("")
+        L.append("Measure phase (t = 60–360 s), counted runs. HPA = `hpa.jsonl` (the HPA's "
+                 "reported CPU utilisation of the request, every 5 s; it scales out only above "
+                 "77%, the 70% target plus the 0.1 tolerance). Shedder = "
+                 "`prom/cpu_utilization.json` (the app's 1 s CPU gauge u, scraped every 5 s, "
+                 "this run's pod only), shown as % of the request.")
+        L.append("")
+        L.append("| Run | HPA samples | HPA % median | HPA % max | HPA desired replicas | "
+                 "gauge samples | gauge median | gauge max | gauge samples above 70% |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
+        for r in counted["on"]:
+            sig = hpa_vs_gauge(raw / r.path)
+            L.append(f"| {r.path} | {sig['hpa_n']} | {sig['hpa_med']:g}% | {sig['hpa_max']:g}% | "
+                     f"{', '.join(str(d) for d in sig['desired'])} | {sig['u_n']} | "
+                     f"{sig['u_med'] * 100:.1f}% | {sig['u_max'] * 100:.1f}% | "
+                     f"{sig['u_above'] * 100:.0f}% |")
         L.append("")
 
     L.append("## Runs (every attempted run)")

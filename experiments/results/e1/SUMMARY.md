@@ -27,6 +27,18 @@ Schedule (`schedule.txt`): off, on, off, on, off, on, off, on, off, on. Attempte
 | off | 0.19% (0.09% – 0.37%) | 3973.6 ms (1983.7 ms – 5000.0 ms) | 5019.8 ms (5001.3 ms – 5029.3 ms) |
 | on | 96.21% (88.70% – 96.48%) | 39.2 ms (31.7 ms – 74.4 ms) | 510.2 ms (450.9 ms – 2291.1 ms) |
 
+## Shed fraction (PLAN shed count / measure-phase requests)
+
+| Run | total | checkout (critical) | search (degraded) | recommendations (best_effort) | analytics (bulk) |
+|---|---|---|---|---|---|
+| run-02-on | 49.67% | 10.73% | 32.85% | 72.28% | 95.62% |
+| run-04-on | 49.20% | 8.38% | 31.41% | 73.55% | 96.46% |
+| run-06-on | 48.64% | 9.64% | 30.49% | 72.42% | 95.42% |
+| run-08-on | 48.56% | 8.30% | 30.24% | 72.92% | 96.24% |
+| run-10-on | 51.52% | 9.98% | 35.76% | 75.12% | 96.49% |
+
+Approximate: shed counts come from Prometheus increase() (extrapolated over the window) and requests from k6, so values near 100% can slightly exceed it.
+
 ## Runs (every attempted run)
 
 | Run | Status | Reasons | checkout success | p99 | scale-out (watch / Prometheus) | max Ready | shed (PLAN / counter Δ / whole run) | achieved req/s | restarts | swap Δ | ⚠ |

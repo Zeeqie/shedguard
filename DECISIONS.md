@@ -118,6 +118,16 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 E1–E6 ran on the pre-bump image (fingerprinted image IDs); the bump came after the campaign.
 
 
+## D11 — README numbers and charts are generated or checked, never typed (2026-12-13)
+
+| Choice | Over | Because |
+|---|---|---|
+| `scripts/check_readme_numbers.py`: every number in README.md must appear verbatim in a committed `SUMMARY.md` or in `experiments/PLAN.md`; exact match, so a rounded value fails | reviewing numbers by eye | a typo or a rounded figure in a public README is a wrong result. PLAN.md is a source only for the pre-registered constants (band edges, thresholds); results come from the summaries |
+| Charts written by `scripts/make_charts.py` with its own PNG encoder (RGB, no metadata, stdlib zlib) | `savefig` PNGs | rendered pixels were identical on macOS arm64 and Linux amd64, but Pillow's PNG bytes were not (its arm64 wheel bundles zlib-ng). Stock zlib 1.2.12, 1.3 and 1.3.1 gave identical bytes, so CI can require byte-identical charts |
+| New summary tables (shed by priority for E1/E4; HPA vs shedder signal for E5-info) are labelled descriptive and carry no verdict | adding verdicts | they were added after the results, so they describe; they don't test |
+| The GIF is a labelled demo (`scripts/demo.sh`, `docs/demo.tape`), not an experiment, and no README number comes from it | recording an experiment run | a 60 s run with no warm-up and probes through one port-forward does not follow the plan's run shape |
+
+
 ## D12 — Dashboard and SLO alert: /checkout success is latency-bounded (2026-12-14)
 
 | Choice | Over | Because |

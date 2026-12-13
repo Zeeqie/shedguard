@@ -180,19 +180,22 @@ def summarise(exp: str, base: Path = RESULTS) -> str:
 
     L.append("## Runs (every attempted run)")
     L.append("")
+    warm = exp == "e4"  # A9: E4 reports the warm-up shed (t = 60 s) instead of using it for validity
     L.append("| Run | Status | Reasons | checkout success | p99 | scale-out (watch / Prometheus) | "
-             "max Ready | shed (PLAN / counter Δ / whole run) | achieved req/s | restarts | swap Δ | ⚠ |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+             "max Ready | shed (PLAN / counter Δ / whole run) | "
+             + ("warm-up shed (t = 60 s) | " if warm else "") + "achieved req/s | restarts | swap Δ | ⚠ |")
+    L.append("|---|---|---|---|---|---|---|---|" + ("---|" if warm else "") + "---|---|---|---|")
     for r in runs:
         m = r.m
         if m:
             cells = (f"{A.pct(m['checkout_success'])} | {A.ms(m['checkout_p99_ms'])} | "
                      f"{A.sec(m['scale_out_s'])} / {A.sec(m['scale_out_prom_s'])} | {m['max_ready']} | "
                      f"{A.num(m['shed_count'])} / {A.num(m['shed_counter_delta'])} / {A.num(m['shed_whole_run'])} | "
-                     f"{A.num(m['achieved_rps'])} | {A.num(m['restarts'])} | "
+                     + (f"{A.num(m['shed_at_60'])} | " if warm else "")
+                     + f"{A.num(m['achieved_rps'])} | {A.num(m['restarts'])} | "
                      f"{'n/a' if m['swap_growth_mb'] is None else format(m['swap_growth_mb'], '.1f') + ' MB'}")
         else:
-            cells = " | ".join(["n/a"] * 8)
+            cells = " | ".join(["n/a"] * (9 if warm else 8))
         L.append(f"| {r.path} | {status(r, counted_ids)} | {'; '.join(r.reasons) or '—'} | {cells} | "
                  f"{flags(r) or '—'} |")
     L.append("")
@@ -201,8 +204,9 @@ def summarise(exp: str, base: Path = RESULTS) -> str:
         L.append("## Stored validity differs from the recomputed one (A8)")
         L.append("")
         L.append("`validity.json` was written at run time by an earlier analysis and is kept unedited. "
-                 "Every table above follows the recomputed validity (current analysis "
-                 f"`{A.ANALYSIS_SHA[:12]}`).")
+                 "Every table above follows the recomputed validity (current analysis). "
+                 "The current analysis hash isn't printed, so an unrelated edit to the analysis "
+                 "doesn't change this file.")
         L.append("")
         L.append("| Run | As recorded | Recomputed (current analysis) | Recorded analysis |")
         L.append("|---|---|---|---|")

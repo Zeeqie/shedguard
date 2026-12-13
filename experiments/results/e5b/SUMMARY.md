@@ -38,7 +38,7 @@ Schedule (`schedule.txt`): on, on, on, on, on. Attempted runs: 5.
 
 ## Stored validity differs from the recomputed one (A8)
 
-`validity.json` was written at run time by an earlier analysis and is kept unedited. Every table above follows the recomputed validity (current analysis `d753e862f2b7`).
+`validity.json` was written at run time by an earlier analysis and is kept unedited. Every table above follows the recomputed validity (current analysis). The current analysis hash isn't printed, so an unrelated edit to the analysis doesn't change this file.
 
 | Run | As recorded | Recomputed (current analysis) | Recorded analysis |
 |---|---|---|---|

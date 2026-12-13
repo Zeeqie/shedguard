@@ -19,14 +19,15 @@ def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int
              dropped: int = 0, dropped_warmup: int = 0, drop_submetrics: bool = True, reqs: int | None = None, good: int | None = None,
              route_reqs: dict | None = None, restarts: int = 0, swap: tuple = (3700.0, 3710.0),
              k6_exit: int = 0, omit: tuple = (), write_validity: bool = True,
-             local_root: Path | None = None, stale: dict | None = None) -> Path:
+             local_root: Path | None = None, stale: dict | None = None, exp: str | None = None) -> Path:
     """One run folder. ready_at: seconds after the measure start at which pod 2, pod 3, ...
     become Ready (negative = before the measure start). dropped goes to the measure_checkout
     scenario, dropped_warmup to warmup_checkout (k6 tags dropped_iterations by scenario only).
     local_root: also write a JSON-lines file there and point k6-jsonl.json at it, like the runner.
     stale: {pod: shed_total} for a previous run's pod that is still alive when the export window
     opens (t0 - 30 s, before the reset's uninstall): samples at t0 - 30 and t0 - 25 only, in
-    every pod-labelled export, like run-02-on in E5b (INC-6)."""
+    every pod-labelled export, like run-02-on in E5b (INC-6).
+    exp: written to run.json as `exp`, like the runner (omitted when None)."""
     d = raw / f"run-{idx:02d}-{cond}"
     (d / "prom").mkdir(parents=True)
     m_start, m_end = T0 + A.WARMUP_S, T0 + A.WARMUP_S + measure_s
@@ -40,8 +41,11 @@ def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int
         if name not in omit:
             (d / name).write_text(json.dumps(obj))
 
-    w("run.json", {"level": level, "measure_s": measure_s, "t0_vm": T0, "clock_offset_vm_minus_host_s": 0.0,
-                   "k6_exit_code": k6_exit, "t0_check_s": 0.0})
+    meta = {"level": level, "measure_s": measure_s, "t0_vm": T0, "clock_offset_vm_minus_host_s": 0.0,
+            "k6_exit_code": k6_exit, "t0_check_s": 0.0}
+    if exp is not None:
+        meta["exp"] = exp
+    w("run.json", meta)
     sp, sf, s50, s99 = steady
     metrics = {
         "dropped_iterations": {"values": {"count": dropped + dropped_warmup}},

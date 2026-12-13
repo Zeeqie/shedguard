@@ -42,7 +42,7 @@ EXPERIMENTS: dict[str, dict] = {
     "e1": {"conditions": ("off", "on"), "level": "6", "measure_s": 300, "runs": 5,
            "verdicts": ("E1", "E2", "E3", "E5a")},
     "e4": {"conditions": ("on", "on-low"), "level": "6", "measure_s": 300, "runs": 5,
-           "verdicts": ("E4",), "pairs": True},
+           "verdicts": ("E4",), "pairs": True, "start_shed_rule": False},
     "e5b": {"conditions": ("on",), "level": "0.8", "measure_s": 300, "runs": 5,
             "verdicts": ("E5b",)},
     "e5info": {"conditions": ("on",), "level": "1", "measure_s": 300, "runs": 5,
@@ -313,10 +313,15 @@ def _read_complete_run(run_dir: Path, index: int, cond: str) -> Run:
         reasons.append("no Prometheus replicas_ready sample at t = 60 s")
     elif r60_prom > 1:
         reasons.append(f"Ready replicas {r60_prom:g} > 1 at t = 60 s (Prometheus)")
-    if shed60 is None:
-        reasons.append("no Prometheus shed_total sample at t = 60 s")
-    elif shed60 > 0:
-        reasons.append(f"shed_total {shed60:g} > 0 at t = 60 s")
+    # Start state at t = 60 s. The reset guarantees 1 Ready replica before t0, so "Ready = 1"
+    # (A9) is enforced as "not > 1" above, for every experiment. A9: in E4 the shed count at
+    # t = 60 s is recorded and reported, not a validity rule (ON-LOW's BULK band starts at
+    # u 0.50, inside normal 0.5x warm-up CPU). A run.json without `exp` keeps the strict rule.
+    if EXPERIMENTS.get(meta.get("exp"), {}).get("start_shed_rule", True):
+        if shed60 is None:
+            reasons.append("no Prometheus shed_total sample at t = 60 s")
+        elif shed60 > 0:
+            reasons.append(f"shed_total {shed60:g} > 0 at t = 60 s")
     swap = swap_used_mb((run_dir / "hostmem.txt").read_text())
     swap_growth = swap[-1] - swap[0] if len(swap) >= 2 else None
     if swap_growth is None:

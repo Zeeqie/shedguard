@@ -198,6 +198,19 @@ def test_stored_validity_from_other_analysis_is_shown_not_halted(tmp_path, sha):
     assert (d / "validity.json").read_text() == before  # raw files are never edited
 
 
+def test_summary_unchanged_by_unrelated_analysis_edit(tmp_path, monkeypatch):
+    # The A8 section must not depend on the current analysis hash: an edit to analysis.py
+    # that changes no result (here a comment) must leave SUMMARY.md byte-identical.
+    d = make_run(tmp_path / "e1" / "raw", 1, "on")
+    (d / "validity.json").write_text(json.dumps({"run": d.name, "verdict": "INVALID", "reasons": ["x"],
+                                                 "analysis_sha": "0" * 64}))
+    before = S.summarise("e1", tmp_path)
+    assert "Stored validity differs" in before
+    edited = A.Path(A.__file__).read_bytes() + b"\n# unrelated comment\n"
+    monkeypatch.setattr(A, "ANALYSIS_SHA", A.hashlib.sha256(edited).hexdigest())
+    assert S.summarise("e1", tmp_path) == before
+
+
 def test_matching_stored_validity_shows_no_a8_section(tmp_path):
     make_run(tmp_path / "e1" / "raw", 1, "on")
     assert "Stored validity differs" not in S.summarise("e1", tmp_path)
@@ -415,6 +428,44 @@ def test_e4_pair_with_invalid_run_not_counted(tmp_path):
     assert A.verdict_e4(runs)[0] == "CONFIRMED"
     text = S.summarise("e4", tmp_path / "b")
     assert "| 2 | run-03-on | run-04-on-low | — | — | — | no |" in text
+
+
+# A9: E4's start state is "1 Ready at t = 60 s"; the warm-up shed is reported, not a validity rule.
+
+def test_e4_warmup_shed_with_one_ready_is_valid(tmp_path):
+    r = A.read_run(make_run(tmp_path / "raw", 2, "on-low", exp="e4", shed_at_60=1.0))
+    assert r.valid and r.reasons == []
+    assert r.m["shed_at_60"] == 1 and A.validity_doc(r)["checks"]["shed_at_60"] == 1
+
+
+def test_e4_two_ready_at_t60_is_invalid(tmp_path):
+    r = A.read_run(make_run(tmp_path / "raw", 2, "on-low", exp="e4", ready_at=(-5.0, 40.0), shed_at_60=1.0))
+    assert not r.valid
+    assert r.reasons == ["Ready replicas 2 > 1 at t = 60 s (pods watch)",
+                         "Ready replicas 2 > 1 at t = 60 s (Prometheus)"]
+
+
+@pytest.mark.parametrize("exp", ["e1", "e5b", "e5info", None])
+def test_warmup_shed_still_invalid_outside_e4(tmp_path, exp):
+    r = A.read_run(make_run(tmp_path / "raw", 1, "on", exp=exp, shed_at_60=1.0))
+    assert not r.valid and r.reasons == ["shed_total 1 > 0 at t = 60 s"]
+
+
+def test_e4_summary_shows_warmup_shed_per_run(tmp_path):
+    raw = tmp_path / "e4" / "raw"
+    make_run(raw, 1, "on", exp="e4")
+    make_run(raw, 2, "on-low", exp="e4", ready_at=STARVED, shed_at_60=3.0)
+    text = S.summarise("e4", tmp_path)
+    assert "| warm-up shed (t = 60 s) |" in text
+    rows = [ln for ln in text.splitlines() if ln.startswith("| run-0")]
+    assert len(rows) == 2 and all(ln.count("|") == 14 for ln in rows)
+    assert " | 0 / 0 / 0 | 0 | " in rows[0] and " | 0 / 0 / 3 | 3 | " in rows[1]
+    assert "warm-up shed" not in S.summarise("e1", _one_e1(tmp_path / "x"))
+
+
+def _one_e1(base):
+    make_run(base / "e1" / "raw", 1, "off", exp="e1")
+    return base
 
 
 # ---------- E5b ----------

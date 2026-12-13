@@ -1,0 +1,6 @@
+{"deleting": false, "phase": "Running", "pod": "shop-58c49b99b-j8ttv", "ready": true, "ready_ltt": "2026-12-13T08:13:11Z", "restarts": 0, "t_host": 1797149606.34041, "type": "ADDED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-58c49b99b-mfwwf", "ready": false, "ready_ltt": null, "restarts": 0, "t_host": 1797149946.1014621, "type": "ADDED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-58c49b99b-mfwwf", "ready": false, "ready_ltt": null, "restarts": 0, "t_host": 1797149946.1019058, "type": "MODIFIED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-58c49b99b-mfwwf", "ready": false, "ready_ltt": "2026-12-13T08:19:06Z", "restarts": 0, "t_host": 1797149946.119402, "type": "MODIFIED"}
+{"deleting": false, "phase": "Running", "pod": "shop-58c49b99b-mfwwf", "ready": false, "ready_ltt": "2026-12-13T08:19:06Z", "restarts": 0, "t_host": 1797149946.9674408, "type": "MODIFIED"}
+{"deleting": false, "phase": "Running", "pod": "shop-58c49b99b-mfwwf", "ready": true, "ready_ltt": "2026-12-13T08:19:12Z", "restarts": 0, "t_host": 1797149952.9892669, "type": "MODIFIED"}

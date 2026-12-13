@@ -1,0 +1,24 @@
+{
+ "analysis_sha": "d753e862f2b73ed46f5d4890712c80ac453a0b7066bb35b6dd2e6d3aa3603873",
+ "checks": {
+  "achieved_rps": 90.02666666666667,
+  "dropped_iterations": 0,
+  "dropped_iterations_total": 0,
+  "excluded_pods": [
+   "shop-68f6dd7bb6-ljzh5",
+   "shop-68f6dd7bb6-qz2j7"
+  ],
+  "ready_at_60_prom": 1.0,
+  "ready_at_60_watch": 1,
+  "shed_at_60": 0.0,
+  "swap_growth_mb": 680.4300000000003
+ },
+ "reasons": [],
+ "run": "run-10-on",
+ "target_rps": 90.0,
+ "verdict": "VALID",
+ "warnings": [
+  "swap grew 680.4 MB",
+  "t0 sources disagree by -2.9 s"
+ ]
+}

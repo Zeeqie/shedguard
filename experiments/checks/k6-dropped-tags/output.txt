@@ -1,0 +1,7 @@
+# 2026-12-12T09:51:54Z image grafana/k6:2.3.0@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8 (host docker, no cluster)
+k6 v2.3.0 (commit/e088784614, go1.27.1, linux/arm64)
+## summary submetric counts
+{"dropped_iterations{phase:measure}":0,"dropped_iterations{phase:warmup}":0,"dropped_iterations{scenario:meas}":55,"dropped_iterations":110}
+## distinct tag sets on dropped_iterations points (--out json)
+     54 {"scenario":"meas"}}}
+     54 {"scenario":"warm"}}}

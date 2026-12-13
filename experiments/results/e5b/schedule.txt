@@ -1,0 +1,6 @@
+# E5b negative control (PLAN.md): 0.8x load, shedding ON. Line n = run n.
+on
+on
+on
+on
+on

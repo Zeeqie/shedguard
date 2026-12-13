@@ -1,0 +1,15 @@
+{
+ "checks": {
+  "achieved_rps": 7.5285714285714285,
+  "dropped_iterations": 0,
+  "ready_at_60_prom": 1.0,
+  "ready_at_60_watch": 1,
+  "shed_at_60": 0.0,
+  "swap_growth_mb": -98.75
+ },
+ "reasons": [],
+ "run": "run-01-on",
+ "target_rps": 7.5,
+ "verdict": "VALID",
+ "warnings": []
+}

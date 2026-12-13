@@ -5,3 +5,6 @@ __pycache__/
 kubeconfig*
 *.tfstate*
 .terraform/
+
+# Experiment runner: k6 JSON-lines and staging (D8: only sha256 + size are committed)
+experiments/local/

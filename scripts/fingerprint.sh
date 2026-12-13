@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Environment fingerprint for every check and result file (experiments/PLAN.md "Fingerprint").
-# Usage: scripts/fingerprint.sh [--values FILE] [--run-index N] > fingerprint.txt
+# Usage: scripts/fingerprint.sh [--values FILE] [--run-index N] [--exclude-path P ...] > fingerprint.txt
+#   --exclude-path  leave P out of the git dirty check (the run's own output folder); the
+#                   git_sha field then names every excluded path
 # Every field is measured; a field that can't be read prints UNAVAILABLE, never a guess.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -11,10 +13,12 @@ APP_IMAGE="${APP_IMAGE:-shedguard:dev}"
 K6_IMAGE="${K6_IMAGE:-grafana/k6:2.3.0}"
 VALUES=""
 RUN_INDEX=""
+EXCLUDES=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --values) VALUES="$2"; shift 2 ;;
     --run-index) RUN_INDEX="$2"; shift 2 ;;
+    --exclude-path) EXCLUDES+=("$2"); shift 2 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -31,10 +35,13 @@ field() {
 }
 
 git_state() {
-  local sha dirty
+  local sha dirty spec=(-- .) note="" i
   sha=$(git rev-parse HEAD) || return 1
-  if [ -n "$(git status --porcelain --untracked-files=normal)" ]; then dirty="dirty"; else dirty="clean"; fi
-  echo "$sha ($dirty)"
+  for ((i = 0; i < ${#EXCLUDES[@]}; i++)); do
+    spec+=(":(exclude)${EXCLUDES[i]}"); note="$note, excluding ${EXCLUDES[i]}"
+  done
+  if [ -n "$(git status --porcelain --untracked-files=normal "${spec[@]}")" ]; then dirty="dirty"; else dirty="clean"; fi
+  echo "$sha ($dirty$note)"
 }
 cpu_desc() {
   echo "$(sysctl -n machdep.cpu.brand_string), $(sysctl -n hw.ncpu) cores (perf $(sysctl -n hw.perflevel0.physicalcpu) + eff $(sysctl -n hw.perflevel1.physicalcpu))"

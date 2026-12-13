@@ -1,0 +1,13 @@
+condition: on-low
+values_file: charts/shop/values-on-low.yaml sha256:518ec79c913efc90238d1efbf2638f25fe08724752c1fb7b5f8aed032db9121f
+hpa: enabled
+t_start: 1797149582.239739676
+t_uninstalled: 1797149583.913994843
+t_installed: 1797149592.331764430
+pod: shop-58c49b99b-j8ttv
+t_ready: 1797149593.409914333
+idle_sample: 1797149603.535011505 window_usec 116463 window_wall_usec 10071081 avg_m 11
+t_idle: 1797149603.629485921
+shed_total: 0
+t_done: 1797149603.882771005
+reset: OK

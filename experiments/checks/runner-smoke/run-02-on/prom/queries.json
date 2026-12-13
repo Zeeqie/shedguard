@@ -1,0 +1,60 @@
+{
+ "checkout_bucket_rate_1m": {
+  "end": "1797087919.611",
+  "query": "sum by (le) (rate(shedguard_request_duration_seconds_bucket{namespace=\"shop\",route=\"/checkout\"}[1m]))",
+  "start": "1797087696.067",
+  "step": "5"
+ },
+ "checkout_p99_1m": {
+  "end": "1797087919.611",
+  "query": "histogram_quantile(0.99, sum by (le) (rate(shedguard_request_duration_seconds_bucket{namespace=\"shop\",route=\"/checkout\"}[1m])))",
+  "start": "1797087696.067",
+  "step": "5"
+ },
+ "checkout_p99_window": {
+  "query": "histogram_quantile(0.99, sum by (le) (increase(shedguard_request_duration_seconds_bucket{namespace=\"shop\",route=\"/checkout\"}[70s])))",
+  "time": "1797087856.067"
+ },
+ "cpu_utilization": {
+  "end": "1797087919.611",
+  "query": "shedguard_cpu_utilization{namespace=\"shop\"}",
+  "start": "1797087696.067",
+  "step": "5"
+ },
+ "replicas_ready": {
+  "end": "1797087919.611",
+  "query": "kube_deployment_status_replicas_ready{namespace=\"shop\",deployment=\"shop\"}",
+  "start": "1797087696.067",
+  "step": "5"
+ },
+ "requests_increase": {
+  "query": "sum by (route, outcome) (increase(shedguard_requests_total{namespace=\"shop\"}[70s]))",
+  "time": "1797087856.067"
+ },
+ "requests_total": {
+  "end": "1797087919.611",
+  "query": "sum by (pod, route, priority, outcome) (shedguard_requests_total{namespace=\"shop\"})",
+  "start": "1797087696.067",
+  "step": "5"
+ },
+ "restarts": {
+  "end": "1797087919.611",
+  "query": "kube_pod_container_status_restarts_total{namespace=\"shop\"}",
+  "start": "1797087696.067",
+  "step": "5"
+ },
+ "shed_increase": {
+  "query": "sum(increase(shedguard_shed_total{namespace=\"shop\"}[70s]))",
+  "time": "1797087856.067"
+ },
+ "shed_increase_by_priority": {
+  "query": "sum by (priority) (increase(shedguard_shed_total{namespace=\"shop\"}[70s]))",
+  "time": "1797087856.067"
+ },
+ "shed_total": {
+  "end": "1797087919.611",
+  "query": "sum by (pod, priority) (shedguard_shed_total{namespace=\"shop\"})",
+  "start": "1797087696.067",
+  "step": "5"
+ }
+}

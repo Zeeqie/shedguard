@@ -1,0 +1,11 @@
+{"deleting": false, "phase": "Running", "pod": "shop-6778b885cd-zjttq", "ready": true, "ready_ltt": "2026-12-13T07:49:57Z", "restarts": 0, "t_host": 1797148212.425438, "type": "ADDED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-6778b885cd-6x4pg", "ready": false, "ready_ltt": null, "restarts": 0, "t_host": 1797148306.125036, "type": "ADDED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-6778b885cd-6x4pg", "ready": false, "ready_ltt": null, "restarts": 0, "t_host": 1797148306.1311302, "type": "MODIFIED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-6778b885cd-6x4pg", "ready": false, "ready_ltt": "2026-12-13T07:51:46Z", "restarts": 0, "t_host": 1797148306.1539981, "type": "MODIFIED"}
+{"deleting": false, "phase": "Running", "pod": "shop-6778b885cd-6x4pg", "ready": false, "ready_ltt": "2026-12-13T07:51:46Z", "restarts": 0, "t_host": 1797148306.776584, "type": "MODIFIED"}
+{"deleting": false, "phase": "Running", "pod": "shop-6778b885cd-6x4pg", "ready": true, "ready_ltt": "2026-12-13T07:51:52Z", "restarts": 0, "t_host": 1797148312.7947662, "type": "MODIFIED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-6778b885cd-79kff", "ready": false, "ready_ltt": null, "restarts": 0, "t_host": 1797148335.7738628, "type": "ADDED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-6778b885cd-79kff", "ready": false, "ready_ltt": null, "restarts": 0, "t_host": 1797148335.778071, "type": "MODIFIED"}
+{"deleting": false, "phase": "Pending", "pod": "shop-6778b885cd-79kff", "ready": false, "ready_ltt": "2026-12-13T07:52:15Z", "restarts": 0, "t_host": 1797148335.802421, "type": "MODIFIED"}
+{"deleting": false, "phase": "Running", "pod": "shop-6778b885cd-79kff", "ready": false, "ready_ltt": "2026-12-13T07:52:15Z", "restarts": 0, "t_host": 1797148336.856019, "type": "MODIFIED"}
+{"deleting": false, "phase": "Running", "pod": "shop-6778b885cd-79kff", "ready": true, "ready_ltt": "2026-12-13T07:52:22Z", "restarts": 0, "t_host": 1797148342.864727, "type": "MODIFIED"}

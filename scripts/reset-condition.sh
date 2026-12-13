@@ -5,7 +5,8 @@
 #   check:NAME     check-only values: charts/shop/check-values/NAME.yaml (never a PLAN condition)
 #   --no-hpa       hpa.enabled=false (checks pin 1 replica; experiments always keep the HPA)
 # Steps: helm uninstall (wait until no shop pod is left) -> helm install -> exactly 1 replica
-# Ready -> pod idle (10 consecutive 1 s windows each < 25m, read on the node) -> shed_total = 0.
+# Ready -> pod idle (PLAN.md A5: average CPU < 25m over a 10 s window, from the pod cgroup's
+# cpu.stat read on the node; sliding, checked every 1 s) -> shed_total = 0.
 # Prints "key: value" timings (VM clock, epoch s) to stdout; exits non-zero if any step fails.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -46,15 +47,21 @@ uid=$(kubectl -n "$NS" get pod "$pod" -o jsonpath='{.metadata.uid}')
 echo "pod: $pod"
 echo "t_ready: $(vm_now)"
 
-# Idle: 10 consecutive 1 s windows, each under 25 ms of CPU (25m), within 180 s.
+# Idle (A5): average over the last 10 s < 25m, i.e. < 250000 usec of CPU in 10 s, within 180 s.
+# One cpu.stat sample per second; each sample after the 10th closes a 10 s window.
 idle_log=$(docker exec "$NODE" sh -c "
   f=/sys/fs/cgroup/kubepods/pod$uid/cpu.stat
-  prev=\$(grep usage_usec \$f | awk '{print \$2}'); ok=0; i=0
-  while [ \$i -lt 180 ]; do
-    sleep 1; cur=\$(grep usage_usec \$f | awk '{print \$2}'); d=\$((cur - prev)); prev=\$cur; i=\$((i+1))
-    echo \"\$(date +%s.%N) delta_usec \$d\"
-    if [ \$d -lt 25000 ]; then ok=\$((ok+1)); else ok=0; fi
-    [ \$ok -ge 10 ] && { echo IDLE; exit 0; }
+  i=0; ring=''
+  while [ \$i -le 180 ]; do
+    now=\$(date +%s%N); u=\$(grep usage_usec \$f | awk '{print \$2}')
+    ring=\"\$ring \$now:\$u\"; set -- \$ring
+    if [ \$# -gt 11 ]; then shift; ring=\"\$*\"; fi
+    if [ \$# -eq 11 ]; then
+      t1=\${1%%:*}; u1=\${1##*:}; dt=\$(( (now - t1) / 1000 )); du=\$((u - u1))
+      echo \"\$(date +%s.%N) window_usec \$du window_wall_usec \$dt avg_m \$((du * 1000 / dt))\"
+      [ \$((du * 1000 / dt)) -lt 25 ] && { echo IDLE; exit 0; }
+    fi
+    i=\$((i+1)); sleep 1
   done
   echo NOT_IDLE; exit 1
 ") || { echo "$idle_log" | sed 's/^/idle_sample: /'; echo "FAIL: pod not idle within 180 s" >&2; exit 1; }

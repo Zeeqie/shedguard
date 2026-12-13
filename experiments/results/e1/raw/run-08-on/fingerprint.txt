@@ -1,0 +1,27 @@
+date_utc: 2026-12-13T06:16:47Z
+git_sha: 114aa4b3bc79411107c007cdbeb3cad3a83d8612 (clean, excluding experiments/results/e1/raw, excluding experiments/results/e1/SUMMARY.md)
+mac_model: MacBookAir10,1
+cpu: Apple M1, 8 cores (perf 4 + eff 4)
+host_ram_bytes: 8589934592
+macos: 26.5 (25F71)
+docker_desktop_limits: cpus=8 mem_bytes=6210043904
+docker_desktop_settings: memoryMiB=6144 swapMiB=not-set cpus=not-set
+docker_vm_meminfo: MemTotal:        6064496 kB SwapTotal:       1048572 kB
+docker: client 29.7.2 / server 29.7.2
+k3d: k3d version v5.9.0 k3s version v1.35.5-k3s1 (default)
+k8s_node: v1.35.5+k3s1 containerd://2.2.3-k3s1 kernel 7.0.12-linuxkit
+k3s_image: rancher/k3s:v1.35.5-k3s1@sha256:2074403abe1bded11ef3dde09d457e13be8e0b64c218b1c4f8269b4565cfbc65 rancher/k3s@sha256:2074403abe1bded11ef3dde09d457e13be8e0b64c218b1c4f8269b4565cfbc65
+k3s_server_args: ["server","--disable=traefik","--disable=servicelb","--tls-san","0.0.0.0"]
+hpa_controller_flags: none in k3s server args (controller defaults)
+metrics_server: rancher/mirrored-metrics-server:v0.8.1 --metric-resolution=15s
+kubectl: v1.36.1
+helm: v4.3.3+gcd79a89
+kube_prometheus_stack: kube-prometheus-stack-96.2.1 app v0.95.2
+k6_host: k6 v2.3.0 (commit/devel, go1.27.1, darwin/arm64)
+k6_image: grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8
+image_app_local: sha256:98e0d4a2640d540146019aa9fa61ff28b06d226f65b2a852348a13701a5bd9b5
+image_app_in_cluster: sha256:1c18f8060f68768d99fc95cfbc715ac015c1056d9b2a60f6fd3b0d10a372db32
+image_app_base: python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+values_file: charts/shop/values-on.yaml sha256:c29507181040e23938a3f291ca385ad252512127d8295ae3fc9c73fa01f0b54a
+run_index: 8
+host_memory_now: total = 6144.00M  used = 4697.44M  free = 1446.56M  (encrypted) System-wide memory free percentage: 38%

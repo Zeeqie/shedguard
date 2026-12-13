@@ -1,0 +1,95 @@
+{
+ "a4": {
+  "live_job": {
+   "limits": {
+    "cpu": "500m",
+    "memory": "896Mi"
+   },
+   "requests": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   }
+  },
+  "live_pod": {
+   "limits": {
+    "cpu": "500m",
+    "memory": "896Mi"
+   },
+   "requests": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   }
+  },
+  "qos_class": "Burstable",
+  "rendered": {
+   "limits": {
+    "cpu": "500m",
+    "memory": "896Mi"
+   },
+   "requests": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   }
+  }
+ },
+ "clock_end": {
+  "offset_s": 0.014750957489013672,
+  "rtt_s": 0.04691672325134277
+ },
+ "clock_offset_vm_minus_host_s": 0.014571189880371094,
+ "clock_start": {
+  "offset_s": 0.014391422271728516,
+  "rtt_s": 0.04666900634765625
+ },
+ "condition": "on",
+ "cooldown_s": 60,
+ "exp": "e4",
+ "git_dirty_paths": [],
+ "grafana": {
+  "pods": [],
+  "spec_replicas": 0,
+  "status_replicas": 0
+ },
+ "grafana_end": {
+  "pods": [],
+  "spec_replicas": 0,
+  "status_replicas": 0
+ },
+ "k6_args": [
+  "run",
+  "-q",
+  "--out",
+  "json=/out/k6-e4-05-on.json.gz",
+  "-e",
+  "LEVEL=6",
+  "-e",
+  "MEASURE_DURATION=300s",
+  "/scripts/mix.js"
+ ],
+ "k6_exit_code": 0,
+ "k6_image": "grafana/k6:2.3.0@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8",
+ "k6_image_id": "docker.io/grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8",
+ "k6_job": "k6-e4-05-on",
+ "k6_terminated": {
+  "containerID": "containerd://8e151c2efee186d4d556d45f67ff75039bbd1099b8c9782b35b369841477a9b5",
+  "exitCode": 0,
+  "finishedAt": "2026-12-13T08:11:47Z",
+  "reason": "Completed",
+  "startedAt": "2026-12-13T08:05:44Z"
+ },
+ "level": "6",
+ "measure_s": 300,
+ "mix_js_committed": true,
+ "mix_js_sha256": "51e681f106d2bf2080adc46ec3e89089df0c20a754410fe6797ff0dfbe4b0a6c",
+ "run_index": 5,
+ "smoke": false,
+ "status": "complete",
+ "t0_alt_vm": 1797149146.964699,
+ "t0_check_s": -0.24869084358215332,
+ "t0_source": "k6 JSON-lines: earliest request start",
+ "t0_vm": 1797149146.7160082,
+ "t_end_vm": 1797149580.5594192,
+ "values_file": "charts/shop/values-on.yaml",
+ "values_sha256": "c29507181040e23938a3f291ca385ad252512127d8295ae3fc9c73fa01f0b54a",
+ "warmup_s": 60
+}

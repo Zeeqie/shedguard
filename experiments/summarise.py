@@ -4,6 +4,10 @@ Usage: python experiments/summarise.py [EXP ...] [--check]
   EXP      e1 | e4 | e5b | e5info | e6 (default: every experiments/results/<exp>/ that exists)
   --check  write nothing; exit 1 if any SUMMARY.md would change (CI regeneration diff)
 
+A results folder with no runs yet (for example only a committed schedule.txt, written before
+the runs as pre-registration) is "not started": it is skipped, not summarised, and not a
+--check failure. A SUMMARY.md in a folder with no runs is stale and fails --check.
+
 Verdicts follow experiments/PLAN.md "Experiments" exactly (experiments/analysis.py). Each
 condition counts its first N valid runs in run order; invalid runs are listed and counted in
 "valid / attempted" but never enter a median. Too few valid runs -> INCOMPLETE, no verdict.
@@ -349,6 +353,14 @@ def summarise_e6(base_dir: Path = RESULTS, mutants_dir: Path = E6.MUTANTS_DIR) -
 SUMMARISED = (*A.EXPERIMENTS, "e6")
 
 
+def started(exp: str, base: Path = RESULTS) -> bool:
+    """At least one run is in raw/: a run folder (E1-E5) or the E6 baseline result."""
+    raw = base / exp / "raw"
+    if exp == "e6":
+        return (raw / "baseline.json").is_file()
+    return bool(A.load_runs(raw))
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     exps = [a for a in argv if not a.startswith("--")]
@@ -360,7 +372,14 @@ def main(argv: list[str]) -> int:
             print(f"unknown experiment: {exp}", file=sys.stderr)
             return 2
         out = RESULTS / exp / "SUMMARY.md"
-        text = summarise(exp)
+        if not started(exp, RESULTS):
+            if out.is_file():
+                print(f"{exp}: SUMMARY.md exists but raw/ has no runs", file=sys.stderr)
+                changed.append(str(out))
+            else:
+                print(f"not started: {exp} (no runs in raw/)")
+            continue
+        text = summarise(exp, RESULTS)
         if check:
             if not out.is_file() or out.read_text() != text:
                 changed.append(str(out))

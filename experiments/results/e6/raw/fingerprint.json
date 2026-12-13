@@ -1,0 +1,17 @@
+{
+  "cpu": "Apple M1",
+  "git_dirty": false,
+  "git_sha": "3d2eae21736c4728a7b32281d78ac8e973e3697d",
+  "host_ram_bytes": "8589934592",
+  "mac_model": "MacBookAir10,1",
+  "os": "macOS-26.5-arm64-arm-64bit",
+  "packages": {
+    "fastapi": "0.118.0",
+    "httpx": "0.29.0",
+    "prometheus_client": "0.23.1",
+    "pytest": "9.2.0",
+    "starlette": "0.48.0"
+  },
+  "pytest_args": "-q -p experiments.run_e6 -p no:cacheprovider",
+  "python": "3.12.15"
+}

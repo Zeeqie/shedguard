@@ -314,3 +314,7 @@ Full notes in [docs/incidents.md](docs/incidents.md).
 | | A CRITICAL reserve, so CRITICAL is never shed while lower priorities still get any CPU | Re-run E1; the pass rule stays ON median ≥ 99.00% |
 | | `httpx2` for the test client (starlette 1.x deprecates `httpx` there) | Unit tests and E6 unchanged |
 | E7 | One E1 configuration on EKS, in-cluster k6, auto-destroyed after the run (D7) | Same run shape, reported next to the local numbers, not pass/fail |
+
+## License
+
+[MIT](LICENSE).

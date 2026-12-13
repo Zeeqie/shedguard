@@ -145,3 +145,8 @@ below 99.00%). The live check (rule loaded, alert firing in an OFF and an ON dem
 not an experiment. Limits: the SLI counts shed and 5xx responses as within 5 s (a shed is fast;
 a 5xx slower than 5 s would be subtracted twice, clamped at 0), and time spent queued before
 the app reads a request is not in the histogram.
+
+
+## D13 — Merge-commit author email: history kept (2026-12-14)
+
+PR merge commits #1–#7 carry the account's primary email; history not rewritten because commit SHAs are recorded in fingerprints and E6 reproduction; email set private from PR #8 on.

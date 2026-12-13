@@ -114,3 +114,5 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 | `summarise.py --check` treats a results folder with no runs as "not started" (a stale `SUMMARY.md` there still fails) | failing it | schedules are committed before their runs (pre-registration), so CI would fail between the two commits |
 | Smoke on kind: values-on, HPA off, no ServiceMonitor, `pullPolicy: Never` | the full monitoring stack | the job checks that the image starts and serves; kind has no Prometheus CRDs, and the experiments ran on k3d with the full stack |
 | Banned-word list in the repository variable `BANNED_WORDS_RE`, only `file:count` printed | the list in the workflow | the list is itself made of the words it bans; a missing variable fails the job |
+
+E1–E6 ran on the pre-bump image (fingerprinted image IDs); the bump came after the campaign.

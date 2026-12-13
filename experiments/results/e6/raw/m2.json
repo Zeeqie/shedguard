@@ -1,0 +1,30 @@
+{
+  "applied": true,
+  "classification": "KILLED",
+  "counts": {
+    "errors": 0,
+    "failed": 13,
+    "passed": 194,
+    "skipped": 0
+  },
+  "description": "E6 m2: threshold off-by-one (shed at u >= edge, so u = 0.70 already sheds BULK)",
+  "errors": [],
+  "exit_code": 1,
+  "failed": [
+    "tests/test_middleware.py::test_routes_shed_in_priority_order[0.7-shed0]",
+    "tests/test_middleware.py::test_served_below_target[/analytics]",
+    "tests/test_policy.py::test_bands_and_exact_edges[0.7-expected3]",
+    "tests/test_policy.py::test_bands_and_exact_edges[0.8-expected6]",
+    "tests/test_policy.py::test_bands_and_exact_edges[0.9-expected9]",
+    "tests/test_policy.py::test_bands_and_exact_edges[0.97-expected12]",
+    "tests/test_policy.py::test_critical_is_shed_last",
+    "tests/test_policy.py::test_critical_not_shed_while_lower_priorities_are",
+    "tests/test_policy.py::test_nothing_shed_at_or_below_hpa_target",
+    "tests/test_policy.py::test_offset_edges[0.5-expected0]",
+    "tests/test_policy.py::test_offset_edges[0.6-expected2]",
+    "tests/test_policy.py::test_offset_edges[0.7-expected4]",
+    "tests/test_policy.py::test_offset_edges[0.77-expected6]"
+  ],
+  "name": "m2",
+  "patch_sha256": "e5aed7925e58fe4819e411aae20a211c82b0408b3d76a26ff4d6df0398bfdea9"
+}

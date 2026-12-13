@@ -1,0 +1,19 @@
+E6 m3: CRITICAL shed first (CRITICAL and BULK edges swapped)
+
+diff --git a/shedguard/policy.py b/shedguard/policy.py
+index 9b99679..d3f5ab0 100644
+--- a/shedguard/policy.py
++++ b/shedguard/policy.py
+@@ -48,10 +48,10 @@ class Bands:
+ 
+     def threshold(self, priority: Priority) -> float:
+         return {
+-            Priority.BULK: self.bulk,
++            Priority.BULK: self.critical,
+             Priority.BEST_EFFORT: self.best_effort,
+             Priority.DEGRADED: self.degraded,
+-            Priority.CRITICAL: self.critical,
++            Priority.CRITICAL: self.bulk,
+         }[priority]
+ 
+     def with_offset(self, offset: float) -> Bands:

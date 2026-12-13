@@ -1,0 +1,21 @@
+E6 m1: inverted priority order (BULK gets the CRITICAL edge, CRITICAL the BULK edge, and so on)
+
+diff --git a/shedguard/policy.py b/shedguard/policy.py
+index 9b99679..dbf63bc 100644
+--- a/shedguard/policy.py
++++ b/shedguard/policy.py
+@@ -48,10 +48,10 @@ class Bands:
+ 
+     def threshold(self, priority: Priority) -> float:
+         return {
+-            Priority.BULK: self.bulk,
+-            Priority.BEST_EFFORT: self.best_effort,
+-            Priority.DEGRADED: self.degraded,
+-            Priority.CRITICAL: self.critical,
++            Priority.BULK: self.critical,
++            Priority.BEST_EFFORT: self.degraded,
++            Priority.DEGRADED: self.best_effort,
++            Priority.CRITICAL: self.bulk,
+         }[priority]
+ 
+     def with_offset(self, offset: float) -> Bands:

@@ -1,0 +1,14 @@
+E6 m4: Retry-After header missing from the shed 503
+
+diff --git a/shedguard/middleware.py b/shedguard/middleware.py
+index 7891a3b..d7749b8 100644
+--- a/shedguard/middleware.py
++++ b/shedguard/middleware.py
+@@ -118,7 +118,6 @@ class ShedGuardMiddleware:
+                 "headers": [
+                     (b"content-type", b"application/json"),
+                     (b"content-length", str(len(body)).encode()),
+-                    (b"retry-after", RETRY_AFTER_SECONDS.encode()),
+                     (b"cache-control", b"no-store"),
+                 ],
+             }

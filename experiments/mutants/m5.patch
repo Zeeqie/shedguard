@@ -1,0 +1,15 @@
+E6 m5: sheds below the HPA target (default BULK edge 0.60 instead of 0.70)
+
+diff --git a/shedguard/policy.py b/shedguard/policy.py
+index 9b99679..98d8137 100644
+--- a/shedguard/policy.py
++++ b/shedguard/policy.py
+@@ -36,7 +36,7 @@ class Priority(IntEnum):
+ class Bands:
+     """Shed a priority when u is strictly greater than its threshold."""
+ 
+-    bulk: float = 0.70
++    bulk: float = 0.60
+     best_effort: float = 0.80
+     degraded: float = 0.90
+     critical: float = 0.97

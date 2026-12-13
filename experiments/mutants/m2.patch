@@ -1,0 +1,12 @@
+E6 m2: threshold off-by-one (shed at u >= edge, so u = 0.70 already sheds BULK)
+
+diff --git a/shedguard/policy.py b/shedguard/policy.py
+index 9b99679..468520d 100644
+--- a/shedguard/policy.py
++++ b/shedguard/policy.py
+@@ -77,4 +77,4 @@ def should_shed(priority: Priority, u: float, bands: Bands) -> bool:
+     Strictly greater than: u exactly at a threshold is not shed, so u = 0.70 (the HPA
+     target) sheds nothing. A NaN u compares False and therefore never sheds.
+     """
+-    return u > bands.threshold(priority)
++    return u >= bands.threshold(priority)

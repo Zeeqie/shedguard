@@ -46,3 +46,18 @@ serviceMonitor:
   enabled: true        # needs the monitoring.coreos.com CRDs (kube-prometheus-stack)
   interval: 5s
   scrapeTimeout: 4s
+
+# Grafana dashboard (dashboards/shedguard.json) as a ConfigMap. The kube-prometheus-stack Grafana
+# sidecar loads every ConfigMap carrying this label, in any namespace.
+grafanaDashboard:
+  enabled: true
+  sidecarLabel: grafana_dashboard
+  sidecarLabelValue: "1"
+
+# SLO alert (D12). Needs the monitoring.coreos.com CRDs; Prometheus selects every rule
+# (monitoring/kube-prometheus-stack-values.yaml: ruleSelector {}).
+prometheusRule:
+  enabled: true
+  objective: 0.99      # /checkout success over 5m must stay at or above this
+  for: 2m
+  maxSeconds: "5.0"    # latency bound: a histogram le bucket (5 s = the k6 request timeout)

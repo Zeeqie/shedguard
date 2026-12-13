@@ -34,6 +34,10 @@ prometheus:
     serviceMonitorSelectorNilUsesHelmValues: false
     podMonitorSelectorNilUsesHelmValues: false
     ruleSelectorNilUsesHelmValues: false
+    # Select every PrometheusRule in every namespace (the shop chart's SLO alert, D12).
+    # Written out so it doesn't depend on the NilUsesHelmValues default above.
+    ruleSelector: {}
+    ruleNamespaceSelector: {}
     scrapeInterval: 5s
     retention: 6h
     resources:

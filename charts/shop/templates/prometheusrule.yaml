@@ -1,0 +1,36 @@
+{{- if .Values.prometheusRule.enabled }}
+{{- $ns := .Release.Namespace }}
+{{- $le := .Values.prometheusRule.maxSeconds }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "shop.name" . }}-slo
+  labels: {{- include "shop.labels" . | nindent 4 }}
+spec:
+  groups:
+    - name: shop-slo
+      rules:
+        # /checkout success = answered (not shed, not 5xx) within {{ $le }} s, over 5m (D12).
+        # Server-side ok/total alone misses overload: requests the client gave up on while
+        # queued are never counted as failures by the server.
+        - record: shop:checkout_success:ratio_rate5m
+          expr: |
+            clamp_min(
+              (
+                sum(rate(shedguard_request_duration_seconds_bucket{namespace="{{ $ns }}",route="/checkout",le="{{ $le }}"}[5m]))
+                - sum(rate(shedguard_requests_total{namespace="{{ $ns }}",route="/checkout",outcome=~"shed|error"}[5m]))
+              )
+              / sum(rate(shedguard_requests_total{namespace="{{ $ns }}",route="/checkout"}[5m])),
+              0
+            )
+        - alert: CheckoutSuccessBelowSLO
+          expr: shop:checkout_success:ratio_rate5m < {{ .Values.prometheusRule.objective }}
+          for: {{ .Values.prometheusRule.for }}
+          labels:
+            severity: page
+          annotations:
+            summary: /checkout success below {{ mulf .Values.prometheusRule.objective 100 }}% over 5m
+            description: >-
+              /checkout success (answered, not shed or 5xx, within {{ $le }} s) is
+              {{ "{{" }} $value | humanizePercentage {{ "}}" }} over the last 5m in namespace {{ $ns }}.
+{{- end }}

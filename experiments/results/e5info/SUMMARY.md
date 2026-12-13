@@ -24,6 +24,20 @@ E5-info is informational: no verdict (PLAN.md).
 | run-04-on | 6.96% | 0.00% | 0.00% | 5.35% | 35.73% |
 | run-05-on | 8.08% | 0.68% | 0.71% | 7.60% | 36.05% |
 
+Approximate: shed counts come from Prometheus increase() (extrapolated over the window) and requests from k6, so values near 100% can slightly exceed it.
+
+## HPA signal vs shedder signal (descriptive; not pre-registered, no verdict)
+
+Measure phase (t = 60–360 s), counted runs. HPA = `hpa.jsonl` (the HPA's reported CPU utilisation of the request, every 5 s; it scales out only above 77%, the 70% target plus the 0.1 tolerance). Shedder = `prom/cpu_utilization.json` (the app's 1 s CPU gauge u, scraped every 5 s, this run's pod only), shown as % of the request.
+
+| Run | HPA samples | HPA % median | HPA % max | HPA desired replicas | gauge samples | gauge median | gauge max | gauge samples above 70% |
+|---|---|---|---|---|---|---|---|---|
+| run-01-on | 60 | 69% | 70% | 1 | 60 | 69.0% | 82.3% | 45% |
+| run-02-on | 60 | 70% | 70% | 1 | 60 | 68.4% | 82.1% | 40% |
+| run-03-on | 60 | 69% | 70% | 1 | 60 | 69.0% | 85.4% | 42% |
+| run-04-on | 60 | 70% | 71% | 1 | 60 | 71.0% | 83.2% | 65% |
+| run-05-on | 60 | 70% | 72% | 1 | 60 | 71.1% | 98.7% | 57% |
+
 ## Runs (every attempted run)
 
 | Run | Status | Reasons | checkout success | p99 | scale-out (watch / Prometheus) | max Ready | shed (PLAN / counter Δ / whole run) | achieved req/s | restarts | swap Δ | ⚠ |

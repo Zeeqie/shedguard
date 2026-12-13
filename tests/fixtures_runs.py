@@ -97,6 +97,9 @@ def make_run(raw: Path, idx: int, cond: str, *, level: str = "6", measure_s: int
     w("prom/cpu_utilization.json", {"status": "success", "data": {"resultType": "matrix", "result": [
         {"metric": {"pod": "shop-1"}, "values": [[t, "0.5"] for t in ts]}] + [
         {"metric": {"pod": pod}, "values": [[t, "0.9"] for t in stale_ts]} for pod in sorted(stale)]}})
+    if "hpa.jsonl" not in omit:  # the runner's HPA poll (host clock; offset 0 here)
+        (d / "hpa.jsonl").write_text("".join(
+            json.dumps({"t_host": t, "cpu_util_pct": 50, "current": 1, "desired": 1}) + "\n" for t in ts))
     w("prom/shed_increase.json", {"status": "success", "data": {"resultType": "vector", "result": [
         {"metric": {}, "value": [m_end, str(shed)]}]}})
     by = shed_by_pri if shed_by_pri is not None else {"bulk": shed, "best_effort": 0.0,

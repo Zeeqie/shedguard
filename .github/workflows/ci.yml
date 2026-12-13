@@ -64,6 +64,10 @@ jobs:
         run: python experiments/summarise.py --check
       - name: Re-run E6 and diff against the committed raw results
         run: scripts/ci-reproduce-e6.sh
+      - name: README charts regenerate byte-identical
+        run: python scripts/make_charts.py --check
+      - name: Every number in README.md is in a committed summary
+        run: python scripts/check_readme_numbers.py
 
   chart:
     runs-on: ubuntu-24.04

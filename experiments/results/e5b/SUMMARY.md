@@ -26,6 +26,8 @@ Schedule (`schedule.txt`): on, on, on, on, on. Attempted runs: 5.
 | run-04-on | 0.08% | 0.00% | 0.00% | 0.00% | 0.56% |
 | run-05-on | 0.39% | 0.00% | 0.00% | 0.37% | 1.88% |
 
+Approximate: shed counts come from Prometheus increase() (extrapolated over the window) and requests from k6, so values near 100% can slightly exceed it.
+
 ## Runs (every attempted run)
 
 | Run | Status | Reasons | checkout success | p99 | scale-out (watch / Prometheus) | max Ready | shed (PLAN / counter Δ / whole run) | achieved req/s | restarts | swap Δ | ⚠ |

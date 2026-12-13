@@ -34,6 +34,23 @@ Schedule (`schedule.txt`): on, on-low, on, on-low, on, on-low, on, on-low, on, o
 | 4 | run-07-on | run-08-on-low | 3 / 1 | 41.7 s / never | yes | yes |
 | 5 | run-09-on | run-10-on-low | 3 / 1 | 44.6 s / never | yes | yes |
 
+## Shed fraction (PLAN shed count / measure-phase requests)
+
+| Run | total | checkout (critical) | search (degraded) | recommendations (best_effort) | analytics (bulk) |
+|---|---|---|---|---|---|
+| run-01-on | 49.01% | 8.13% | 31.64% | 73.44% | 95.22% |
+| run-03-on | 47.87% | 8.23% | 30.37% | 70.98% | 95.34% |
+| run-05-on | 47.60% | 8.19% | 29.39% | 71.53% | 94.75% |
+| run-07-on | 49.48% | 8.87% | 32.63% | 73.04% | 95.83% |
+| run-09-on | 49.24% | 8.81% | 32.44% | 72.72% | 95.43% |
+| run-02-on-low | 87.16% | 50.77% | 91.63% | 99.78% | 99.98% |
+| run-04-on-low | 87.19% | 49.16% | 92.78% | 99.61% | 99.96% |
+| run-06-on-low | 87.22% | 50.87% | 91.06% | 100.31% | 100.58% |
+| run-08-on-low | 87.62% | 49.67% | 93.55% | 99.83% | 99.98% |
+| run-10-on-low | 87.49% | 50.88% | 92.38% | 99.93% | 100.01% |
+
+Approximate: shed counts come from Prometheus increase() (extrapolated over the window) and requests from k6, so values near 100% can slightly exceed it.
+
 ## Runs (every attempted run)
 
 | Run | Status | Reasons | checkout success | p99 | scale-out (watch / Prometheus) | max Ready | shed (PLAN / counter Δ / whole run) | warm-up shed (t = 60 s) | achieved req/s | restarts | swap Δ | ⚠ |

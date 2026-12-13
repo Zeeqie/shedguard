@@ -457,7 +457,8 @@ def test_e4_summary_shows_warmup_shed_per_run(tmp_path):
     make_run(raw, 2, "on-low", exp="e4", ready_at=STARVED, shed_at_60=3.0)
     text = S.summarise("e4", tmp_path)
     assert "| warm-up shed (t = 60 s) |" in text
-    rows = [ln for ln in text.splitlines() if ln.startswith("| run-0")]
+    runs_table = text.split("## Runs (every attempted run)", 1)[1].split("\n## ", 1)[0]
+    rows = [ln for ln in runs_table.splitlines() if ln.startswith("| run-0")]
     assert len(rows) == 2 and all(ln.count("|") == 14 for ln in rows)
     assert " | 0 / 0 / 0 | 0 | " in rows[0] and " | 0 / 0 / 3 | 3 | " in rows[1]
     assert "warm-up shed" not in S.summarise("e1", _one_e1(tmp_path / "x"))
@@ -519,6 +520,9 @@ def test_every_experiment_summary_renders(tmp_path):
     info = S.summarise("e5info", tmp_path)
     assert "E5-info is informational: no verdict" in info
     assert "| run-01-on | 0.60% | 0.00% | 0.00% | 0.00% | 4.00% |" in info  # 27/4500, 27/675
+    # Descriptive HPA vs gauge table: 61 samples in t = 60-360 s (every 5 s, both ends).
+    assert "| run-01-on | 61 | 50% | 50% | 1 | 61 | 50.0% | 50.0% | 0% |" in info
+    assert "## HPA signal vs shedder signal" not in S.summarise("e5b", tmp_path)
 
 
 # ---------- the summariser reads raw/ only (t0 from run.json, never experiments/local/) ----------

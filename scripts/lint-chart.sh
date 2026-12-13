@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 # helm lint + kubeconform (strict) for every condition's values file.
 # Built-in kinds: kubeconform's default schemas for the cluster's Kubernetes version.
-# ServiceMonitor: schema generated from the CRD in kube-prometheus-stack 96.2.1
+# ServiceMonitor, PrometheusRule: schemas generated from the CRDs in kube-prometheus-stack 96.2.1
 # (scripts/crd-to-jsonschema.py), committed under schemas/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 KUBE_VERSION="${KUBE_VERSION:-1.35.5}"
 # PLAN conditions, plus check-only values with the HPA off (how checks pin 1 replica), plus the
-# CI smoke install (condition ON, HPA off, no ServiceMonitor: kind has no Prometheus CRDs).
+# CI smoke install (condition ON, HPA off, no ServiceMonitor or PrometheusRule: kind has no
+# Prometheus CRDs), plus the dashboard and SLO alert toggled off.
 SPECS=(
   "values-off.yaml"
   "values-on.yaml"
   "values-on-low.yaml"
   "check-values/shedall.yaml --set hpa.enabled=false"
   "values-off.yaml --set hpa.enabled=false"
-  "values-on.yaml --set hpa.enabled=false --set serviceMonitor.enabled=false"
+  "values-on.yaml --set hpa.enabled=false --set serviceMonitor.enabled=false --set prometheusRule.enabled=false"
+  "values-on.yaml --set grafanaDashboard.enabled=false --set prometheusRule.enabled=false"
 )
 # Every values file in the chart (values.yaml is the base of each) must be linted above.
 for f in charts/shop/values-*.yaml charts/shop/check-values/*.yaml; do

@@ -1,0 +1,12 @@
+{{- if .Values.grafanaDashboard.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "shop.name" . }}-dashboard
+  labels:
+    {{- include "shop.labels" . | nindent 4 }}
+    {{ .Values.grafanaDashboard.sidecarLabel }}: {{ .Values.grafanaDashboard.sidecarLabelValue | quote }}
+data:
+  shedguard.json: |-
+{{ .Files.Get "dashboards/shedguard.json" | indent 4 }}
+{{- end }}

@@ -30,7 +30,7 @@ docker build -t "shedguard:$TAG" .
 kind load docker-image "shedguard:$TAG" --name "$CLUSTER"
 if ! helm --kube-context "$CTX" install shop charts/shop --namespace shop --create-namespace \
     -f charts/shop/values-on.yaml \
-    --set hpa.enabled=false --set serviceMonitor.enabled=false \
+    --set hpa.enabled=false --set serviceMonitor.enabled=false --set prometheusRule.enabled=false \
     --set image.repository=shedguard --set image.tag="$TAG" --set image.pullPolicy=Never \
     --wait --timeout 4m; then
   dump; exit 1

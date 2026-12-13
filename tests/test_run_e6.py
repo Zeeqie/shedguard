@@ -193,3 +193,16 @@ def test_summary_is_byte_identical_and_check_covers_e6(tmp_path, monkeypatch, ca
     assert S.main(["--check"]) == 0
     assert S.main([]) == 0
     assert (tmp_path / "e6" / "SUMMARY.md").read_bytes() == first
+
+
+# ---------- CLI guards (nothing is run) ----------
+
+def test_ref_without_out_is_refused():
+    # The committed raw/ only ever holds a run of HEAD.
+    with pytest.raises(SystemExit, match="--ref needs --out"):
+        E6.main(["--ref", "HEAD~1"])
+
+
+def test_existing_out_is_never_overwritten(tmp_path):
+    with pytest.raises(SystemExit, match="already exists"):
+        E6.main(["--ref", "HEAD", "--out", str(tmp_path)])

@@ -555,3 +555,36 @@ def test_summariser_never_opens_experiments_local(tmp_path, monkeypatch):
     bad = [p for p in opened if p.startswith(str(local.resolve())) or p.startswith(str(repo_local))]
     assert bad == []
     assert all(p.startswith(str(base.resolve())) for p in opened)
+
+
+# ---------- --check: a folder with a schedule but no runs is "not started" ----------
+
+def test_check_treats_schedule_only_folder_as_not_started(tmp_path, monkeypatch, capsys):
+    (tmp_path / "e1").mkdir()
+    (tmp_path / "e1" / "schedule.txt").write_text("off\non\n")   # pre-registered, nothing run yet
+    (tmp_path / "e6" / "raw").mkdir(parents=True)                # e6 folder, no baseline yet
+    monkeypatch.setattr(S, "RESULTS", tmp_path)
+    assert not S.started("e1", tmp_path) and not S.started("e6", tmp_path)
+    assert S.main(["--check"]) == 0
+    assert "not started: e1" in capsys.readouterr().out
+    assert S.main([]) == 0                                       # write mode skips it too
+    assert not (tmp_path / "e1" / "SUMMARY.md").exists()
+
+
+def test_check_fails_on_summary_without_runs(tmp_path, monkeypatch, capsys):
+    (tmp_path / "e1").mkdir()
+    (tmp_path / "e1" / "schedule.txt").write_text("off\n")
+    (tmp_path / "e1" / "SUMMARY.md").write_text("stale\n")
+    monkeypatch.setattr(S, "RESULTS", tmp_path)
+    assert S.main(["--check"]) == 1
+    assert "SUMMARY.md exists but raw/ has no runs" in capsys.readouterr().err
+
+
+def test_check_still_fails_once_a_run_exists(tmp_path, monkeypatch):
+    make_run(tmp_path / "e1" / "raw", 1, "off")
+    (tmp_path / "e1" / "schedule.txt").write_text("off\non\n")
+    monkeypatch.setattr(S, "RESULTS", tmp_path)
+    assert S.started("e1", tmp_path)
+    assert S.main(["--check"]) == 1       # started, SUMMARY.md missing -> would change
+    assert S.main([]) == 0
+    assert S.main(["--check"]) == 0

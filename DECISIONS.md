@@ -100,3 +100,19 @@ Format: **X over Y because …**. Numbers cite `spike/SUMMARY.md` (generated fro
 | Success rates as exact fractions (k6 `passes` / `passes + fails`) | k6's float `rate` | "≥ 99.0%" and "= 100%" are compared exactly |
 | k6 start (t = 0) = the earliest request start in the JSON-lines output; cross-check = container `finishedAt` − `testRunDurationMs` (1 s resolution) | container `startedAt` | k6 spends seconds initialising VUs after the container starts; `vus` points are emitted during that time, so they aren't used |
 | Pods-watch events are host-timestamped and converted to VM clock with the measured offset (best of 3 `docker exec date` round trips, start and end) | kubelet `lastTransitionTime` (1 s, kept as a field) | sub-second receipt times for E3; Prometheus `replicas_ready` (5 s) is reported next to it as a cross-check |
+
+
+## D10 — CI: what each job proves, and how its pins are checked (2026-12-13)
+
+**Six jobs on `pull_request` and push to `main`, each with `contents: read` only,** so a failure names one property instead of "CI is red".
+
+| Choice | Over | Because |
+|---|---|---|
+| Tools installed by `scripts/ci-install-tool.sh` (version + sha256 of the linux-amd64 download, each sha256 checked against the publisher's checksum file when pinned) | marketplace setup actions, or the runner's preinstalled tools | the runner image changes under us; a setup action would be one more SHA to trust per tool |
+| E6 is re-run at the `git_sha` in the committed `raw/fingerprint.json` (`run_e6.py --ref --out`) and diffed byte-for-byte (fingerprint: `git_sha` only) | re-running at HEAD | any later test changes the counts (this branch adds tests: 207 → 212 passed), so a HEAD re-run can't be compared with the recorded raw |
+| gitleaks `--log-opts="--all -m"`, and the scanned count must equal the commits that have a diff | the default log | without `-m` merges aren't diffed (31 of 37 scanned here: 5 merges and the empty initial commit); with `-m` 36 of 36 commits with a diff are scanned. The empty initial commit has nothing to scan |
+| `summarise.py --check` treats a results folder with no runs as "not started" (a stale `SUMMARY.md` there still fails) | failing it | schedules are committed before their runs (pre-registration), so CI would fail between the two commits |
+| Smoke on kind: values-on, HPA off, no ServiceMonitor, `pullPolicy: Never` | the full monitoring stack | the job checks that the image starts and serves; kind has no Prometheus CRDs, and the experiments ran on k3d with the full stack |
+| Banned-word list in the repository variable `BANNED_WORDS_RE`, only `file:count` printed | the list in the workflow | the list is itself made of the words it bans; a missing variable fails the job |
+
+E1–E6 ran on the pre-bump image (fingerprinted image IDs); the bump came after the campaign.

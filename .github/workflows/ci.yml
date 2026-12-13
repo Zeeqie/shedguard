@@ -1,0 +1,171 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Every tool is pinned by version and by the sha256 of its linux-amd64 download (checked against
+# the publisher's checksum file when pinned); images by digest; actions by full commit SHA.
+env:
+  PYTHON_VERSION: "3.12.15"
+  HELM_VERSION: v4.3.3
+  HELM_SHA256: 6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656
+  KUBECONFORM_VERSION: v0.8.0
+  KUBECONFORM_SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
+  KIND_VERSION: v0.33.0
+  KIND_SHA256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+  KIND_NODE_IMAGE: kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0
+  KUBECTL_VERSION: v1.35.8
+  KUBECTL_SHA256: 874d5e72dbb819f43cff16bcd1e4f8bac5b7f2361fe1e55049b0a6c676fb0cbf
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  TRIVY_VERSION: 0.76.1
+  TRIVY_SHA256: c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0
+  PIP_AUDIT_VERSION: 2.10.1
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install test dependencies (== pins)
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -q
+
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # E6 is re-run at the commit recorded in its fingerprint
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install test dependencies (== pins)
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Summaries regenerate byte-identical (all experiments)
+        run: python experiments/summarise.py --check
+      - name: Re-run E6 and diff against the committed raw results
+        run: scripts/ci-reproduce-e6.sh
+
+  chart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install helm and kubeconform (pinned, sha256-checked)
+        run: |
+          scripts/ci-install-tool.sh helm \
+            "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" "$HELM_SHA256" linux-amd64/helm
+          scripts/ci-install-tool.sh kubeconform \
+            "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" \
+            "$KUBECONFORM_SHA256" kubeconform
+      - name: helm lint + kubeconform -strict (every values file, ServiceMonitor schema)
+        run: scripts/lint-chart.sh
+
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install kind, kubectl and helm (pinned, sha256-checked)
+        run: |
+          scripts/ci-install-tool.sh kind \
+            "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64" "$KIND_SHA256"
+          scripts/ci-install-tool.sh kubectl \
+            "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl" "$KUBECTL_SHA256"
+          scripts/ci-install-tool.sh helm \
+            "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" "$HELM_SHA256" linux-amd64/helm
+      - name: kind smoke test (values-on, HPA off, no ServiceMonitor)
+        run: scripts/ci-smoke.sh
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # gitleaks scans the full history
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: pip-audit (requirements*.txt)
+        run: |
+          python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install --disable-pip-version-check "pip-audit==${PIP_AUDIT_VERSION}"
+          "$RUNNER_TEMP/audit/bin/pip-audit" --strict --progress-spinner off \
+            -r requirements.txt -r requirements-dev.txt
+      - name: Install gitleaks and trivy (pinned, sha256-checked)
+        if: ${{ !cancelled() }}
+        run: |
+          scripts/ci-install-tool.sh gitleaks \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            "$GITLEAKS_SHA256" gitleaks
+          scripts/ci-install-tool.sh trivy \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" \
+            "$TRIVY_SHA256" trivy
+      - name: gitleaks over the full history (every commit must be scanned)
+        if: ${{ !cancelled() }}
+        run: scripts/ci-gitleaks.sh
+      - name: Build the app image
+        if: ${{ !cancelled() }}
+        run: docker build -t shedguard:ci .
+      - name: Image scan (fail on CRITICAL with a fixed version)
+        if: ${{ !cancelled() }}
+        run: |
+          trivy image --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 \
+            --no-progress --skip-version-check shedguard:ci
+
+  hygiene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Banned words in tracked files
+        # The word list is the repository variable BANNED_WORDS_RE (an extended regex), so it is
+        # not itself in a tracked file. Only file:count is printed, never the matched text.
+        env:
+          BANNED_WORDS_RE: ${{ vars.BANNED_WORDS_RE }}
+        run: |
+          if [ -z "$BANNED_WORDS_RE" ]; then
+            echo "::error::repository variable BANNED_WORDS_RE is not set"
+            exit 1
+          fi
+          set +e
+          git grep -c -I -i -E -e "$BANNED_WORDS_RE" > "$RUNNER_TEMP/hits.txt"
+          status=$?
+          set -e
+          if [ "$status" -eq 1 ]; then
+            echo "no banned words in $(git ls-files | wc -l) tracked files"
+          elif [ "$status" -eq 0 ]; then
+            echo "::error::banned words found (file:count):"
+            cat "$RUNNER_TEMP/hits.txt"
+            exit 1
+          else
+            echo "::error::git grep failed (exit $status)"
+            exit 1
+          fi

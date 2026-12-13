@@ -1,0 +1,11 @@
+# E4 (PLAN.md): 6x load, ON vs ON-LOW, interleaved as pairs (1,2), (3,4), ... Line n = run n.
+on
+on-low
+on
+on-low
+on
+on-low
+on
+on-low
+on
+on-low
